@@ -1,0 +1,2085 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="325 도장판" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#FAF8F4" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" type="image/png" href="icon-180.png" />
+<title>325 저축 도장판</title>
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --ink: #22201E;
+    --muted: #6C665E;
+    --line: rgba(34, 32, 30, 0.08);
+    --white: #FFFFFF;
+
+    --sky: #EAF1F8;
+    --sky-deep: #3B6DA6;
+    --sky-soft: #C9DAEC;
+
+    --pink: #F8EAEE;
+    --pink-deep: #B84C6C;
+    --pink-soft: #EBC8D3;
+
+    --butter: #FBF4DF;
+    --butter-deep: #B77C14;
+    --butter-mark: #FDE59B;
+
+    --mint: #E7F3EE;
+    --mint-deep: #2B775B;
+    --mint-soft: #BFE0D2;
+
+    --radius: 22px;
+    --shadow: 0 6px 20px rgba(45, 38, 30, 0.06);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    background-image: radial-gradient(rgba(140, 128, 110, 0.14) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 14px 16px calc(36px + env(safe-area-inset-bottom));
+    padding-top: calc(14px + env(safe-area-inset-top));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .wrap[hidden] { display: none; }
+
+  .display {
+    font-family: "Jua", "Pretendard", sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* ===== Lock screen ===== */
+  .lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 18px;
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    background-image: radial-gradient(rgba(140, 128, 110, 0.14) 1px, transparent 1px);
+    background-size: 20px 20px;
+    overflow-y: auto;
+  }
+  .lock-screen[hidden] { display: none; }
+
+  .lock-card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: 0 10px 34px rgba(45, 38, 30, 0.08);
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .lock-card.shake { animation: lockShake 0.42s ease; }
+  @keyframes lockShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-9px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(4px); }
+  }
+
+  .lock-mascot {
+    width: 100%;
+    max-width: 292px;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #FCF7EA 0%, #F8EBEF 100%);
+  }
+
+  .lock-title {
+    margin: 2px 0 0;
+    font-size: 28px;
+    line-height: 1.15;
+  }
+
+  .lock-sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .pin-dots {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    padding: 6px 0 2px;
+  }
+  .pin-dots span {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid var(--pink-soft);
+    background: transparent;
+    transition: background 0.12s ease, transform 0.12s ease, border-color 0.12s ease;
+  }
+  .pin-dots span.filled {
+    background: var(--pink-deep);
+    border-color: var(--pink-deep);
+    transform: scale(1.06);
+  }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 270px;
+    margin-top: 4px;
+  }
+  .key-btn {
+    height: 58px;
+    border: none;
+    border-radius: 18px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 24px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .key-btn:active { background: #ECE8DF; transform: scale(0.95); }
+  .key-btn.ghost { background: transparent; }
+  .key-btn.del { background: transparent; font-size: 20px; }
+  .key-btn:disabled { opacity: 0.5; }
+
+  .lock-enter {
+    width: 100%;
+    max-width: 270px;
+    min-height: 50px;
+    border: none;
+    border-radius: 16px;
+    background: var(--pink-deep);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .lock-enter:active { transform: scale(0.97); }
+  .lock-enter:disabled { background: #D9CFD3; color: #fff; cursor: default; }
+
+  .lock-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lock-remember input { width: 16px; height: 16px; accent-color: var(--pink-deep); }
+
+  .lock-error {
+    margin: 0;
+    min-height: 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #B42318;
+  }
+
+  /* ===== Sync bar ===== */
+  .sync-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px 8px 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .sync-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .sync-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #C7C1B8;
+    flex-shrink: 0;
+  }
+  .sync-dot.ok { background: var(--mint-deep); }
+  .sync-dot.busy { background: var(--butter-deep); }
+  .sync-dot.err { background: #B42318; }
+  .sync-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sync-right { display: flex; gap: 5px; flex-shrink: 0; }
+  .sync-btn {
+    min-height: 32px;
+    border: 1px solid #E3DDD3;
+    background: #fff;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    font-family: inherit;
+    padding: 0 10px;
+    cursor: pointer;
+  }
+  .sync-btn:active { background: #F1ECE3; }
+
+  /* Header */
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 2px 0;
+    position: relative;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    background: var(--butter);
+    color: #5C4718;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(183, 124, 20, 0.18);
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: clamp(32px, 8.6vw, 42px);
+    line-height: 1.08;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .marker {
+    background: linear-gradient(transparent 58%, var(--butter-mark) 58% 92%, transparent 92%);
+    padding: 0 3px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .mascot-box {
+    width: 136px;
+    flex-shrink: 0;
+    margin-bottom: -18px;
+    z-index: 2;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  .mascot-box:active { transform: scale(0.94); }
+  .mascot-box.bounce { animation: hop 0.5s cubic-bezier(.34,1.56,.64,1); }
+
+  @keyframes hop {
+    0% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-9px) scale(1.04); }
+    75% { transform: translateY(2px) scale(0.98); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  /* Global Year Progress Bar */
+  .total-bar-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .total-val {
+    font-size: 24px;
+    color: var(--ink);
+  }
+
+  .lv-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mint-deep);
+    background: var(--mint);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: #EDEAE3;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--sky-deep), var(--pink-deep), var(--butter-deep));
+    transition: width 0.45s cubic-bezier(.22,1,.36,1);
+    width: 0%;
+  }
+
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* Month Selector */
+  .month-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 6px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+
+  .month-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .month-btn:active { background: #ECE8DF; transform: scale(0.95); }
+
+  .month-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+
+  .month-label { font-size: 19px; }
+  .month-count { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  /* Two Columns Stamp Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 480px) {
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+
+  .p-card {
+    border-radius: var(--radius);
+    padding: 16px 14px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .p-card.sky { background: var(--sky); }
+  .p-card.pink { background: var(--pink); }
+  .p-card.butter { background: var(--butter); }
+  .p-card.mint { background: var(--mint); }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .card-name { font-size: 15px; font-weight: 800; }
+  .sky .card-name { color: var(--sky-deep); }
+  .pink .card-name { color: var(--pink-deep); }
+  .butter .card-name { color: var(--butter-deep); }
+  .mint .card-name { color: var(--mint-deep); }
+
+  .card-amount { font-size: 26px; line-height: 1.05; }
+  .card-unit { font-size: 14px; font-weight: 700; color: var(--muted); }
+
+  .mini-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.65);
+    overflow: hidden;
+  }
+
+  .mini-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .sky .mini-fill { background: var(--sky-deep); }
+  .pink .mini-fill { background: var(--pink-deep); }
+
+  .stamp-group-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chips-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .stamp {
+    min-height: 48px;
+    border: 1.5px dashed rgba(34,32,30,0.2);
+    background: rgba(255,255,255,0.85);
+    border-radius: 14px;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    padding: 6px;
+    font-family: inherit;
+  }
+
+  .stamp:active { transform: scale(0.92); }
+
+  .sky .stamp.done {
+    background: var(--sky-deep);
+    border: 1.5px solid var(--sky-deep);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(59, 109, 166, 0.28);
+  }
+
+  .pink .stamp.done {
+    background: var(--pink-deep);
+    border: 1.5px solid var(--pink-deep);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(184, 76, 108, 0.26);
+  }
+
+  .stamp-row {
+    width: 100%;
+    min-height: 48px;
+    justify-content: space-between;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .stamp-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(34,32,30,0.25);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    background: #fff;
+  }
+
+  .stamp.done .stamp-check {
+    border-color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+  }
+
+  /* Summary Pill Grid */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .summary-item {
+    background: rgba(255,255,255,0.72);
+    border-radius: 12px;
+    padding: 9px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+  }
+
+  .summary-item strong { font-size: 14px; }
+
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px;
+  }
+
+  /* Section Titles */
+  .sec-title {
+    margin: 0;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sec-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin: -6px 0 0;
+    font-weight: 500;
+  }
+
+  /* Our House SVG */
+  .house-wrap {
+    background: rgba(255,255,255,0.82);
+    border-radius: 18px;
+    padding: 10px;
+    border: 1px solid var(--line);
+  }
+
+  .house-milestones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 6px;
+  }
+
+  .m-chip {
+    background: rgba(255,255,255,0.62);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 7px 8px;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--muted);
+  }
+
+  .m-chip.unlocked {
+    background: #FFFFFF;
+    color: var(--ink);
+    border-color: rgba(43, 119, 91, 0.3);
+    box-shadow: 0 2px 8px rgba(43, 119, 91, 0.1);
+  }
+
+  .m-chip b { font-size: 13px; }
+
+  /* Weekly living expense */
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 440px) {
+    .weeks-grid { grid-template-columns: 1fr; }
+  }
+
+  .week-box {
+    background: rgba(255,255,255,0.86);
+    border-radius: 16px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .week-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    gap: 6px;
+  }
+
+  .week-left-num {
+    font-size: 16px;
+    color: var(--pink-deep);
+    white-space: nowrap;
+  }
+  .week-left-num.over { color: #B42318; }
+  .week-left-num.banked { color: var(--mint-deep); }
+
+  .week-input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .week-input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid #DDD6CB;
+    background: #FAF8F4;
+    padding: 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    font-family: inherit;
+  }
+
+  .quick-btns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+
+  .q-btn {
+    min-height: 36px;
+    border-radius: 10px;
+    border: 1px solid #E3DDD3;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0 4px;
+    font-family: inherit;
+  }
+  .q-btn:active { background: #F1ECE3; }
+
+  .bank-btn {
+    min-height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: var(--mint-deep);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.14s ease, opacity 0.14s ease;
+  }
+  .bank-btn:active { transform: scale(0.96); }
+  .bank-btn:disabled { background: #CFCBC3; color: #5D5952; cursor: default; }
+  .bank-btn.undo { background: #ECE8E0; color: var(--ink); }
+
+  /* Roulette */
+  .roulette-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wheel-stage {
+    position: relative;
+    width: 248px;
+    height: 248px;
+    display: grid;
+    place-items: center;
+  }
+
+  .wheel-pointer {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 22px solid var(--ink);
+    z-index: 5;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+  }
+
+  #wheelSvg {
+    width: 240px;
+    height: 240px;
+    transition: transform 3.8s cubic-bezier(.16,.88,.22,1);
+    filter: drop-shadow(0 6px 14px rgba(34,32,30,0.12));
+  }
+
+  .wheel-center-btn {
+    position: absolute;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    background: var(--ink);
+    color: #fff;
+    font-family: "Jua", sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    z-index: 4;
+  }
+  .wheel-center-btn:active { transform: scale(0.93); }
+  .wheel-center-btn:disabled { background: #8E8981; cursor: default; }
+
+  .spin-hint {
+    font-size: 13px;
+    color: var(--ink);
+    background: rgba(255,255,255,0.75);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .coupons-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .coupon {
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px 12px;
+    border: 1.5px dashed var(--mint-deep);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .coupon.used {
+    opacity: 0.55;
+    border-color: #C7C1B8;
+    text-decoration: line-through;
+  }
+
+  .coupon-btn {
+    min-height: 36px;
+    border: none;
+    border-radius: 10px;
+    background: var(--mint);
+    color: var(--mint-deep);
+    font-weight: 800;
+    padding: 0 12px;
+    font-size: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-family: inherit;
+  }
+
+  /* Toast & Confetti */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 99;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .pop-heart {
+    position: fixed;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 98;
+    animation: floatUp 0.9s ease-out forwards;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+    100% { opacity: 0; transform: translate(-50%, -64px) scale(1.3); }
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 4px;
+  }
+
+  .youth-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .youth-pill {
+    background: rgba(255,255,255,0.8);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .youth-pill strong { color: var(--mint-deep); }
+
+  .mini-summary-box {
+    background: rgba(255,255,255,0.68);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 700;
+  }
+  .mini-summary-row { display: flex; justify-content: space-between; gap: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ===== LOCK SCREEN ===== -->
+<div class="lock-screen" id="lock">
+  <div class="lock-card" id="lockCard">
+    <img class="lock-mascot" src="mascot.png" alt="토끼와 고양이" />
+    <h1 class="lock-title display">325 저축 도장판</h1>
+    <p class="lock-sub" id="lockSub">우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요</p>
+    <div class="pin-dots" id="pinDots"><span></span><span></span><span></span><span></span></div>
+    <div class="keypad" id="keypad">
+      <button class="key-btn" data-key="1">1</button>
+      <button class="key-btn" data-key="2">2</button>
+      <button class="key-btn" data-key="3">3</button>
+      <button class="key-btn" data-key="4">4</button>
+      <button class="key-btn" data-key="5">5</button>
+      <button class="key-btn" data-key="6">6</button>
+      <button class="key-btn" data-key="7">7</button>
+      <button class="key-btn" data-key="8">8</button>
+      <button class="key-btn" data-key="9">9</button>
+      <button class="key-btn ghost" disabled aria-hidden="true" tabindex="-1"></button>
+      <button class="key-btn" data-key="0">0</button>
+      <button class="key-btn del" data-key="del" aria-label="지우기">⌫</button>
+    </div>
+    <button class="lock-enter" id="lockEnter" disabled>입장하기</button>
+    <label class="lock-remember"><input type="checkbox" id="rememberChk" checked /> 이 기기에서 기억하기</label>
+    <p class="lock-error" id="lockError"></p>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div class="wrap" id="app" hidden>
+  <!-- SYNC BAR -->
+  <div class="sync-bar">
+    <div class="sync-left">
+      <span class="sync-dot" id="syncDot"></span>
+      <span class="sync-text" id="syncText">불러오는 중…</span>
+    </div>
+    <div class="sync-right">
+      <button class="sync-btn" id="refreshBtn">새로고침</button>
+      <button class="sync-btn" id="logoutBtn">나가기</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-left">
+      <span class="pill" id="heroPill"></span>
+      <h1 class="hero-title display">
+        <span class="marker" id="heroAmount"></span>
+        <span id="heroSymbol" style="font-size:26px;color:#B77C14;"></span>
+      </h1>
+      <div class="hero-sub" id="heroSub"></div>
+    </div>
+    <div class="mascot-box" id="mascot" title="눌러서 응원받기" style="width:152px;margin-bottom:-14px;">
+      <img src="mascot.png" alt="토끼와 고양이" style="width:100%;height:auto;display:block;border-radius:0 0 10px 10px;" />
+    </div>
+  </header>
+
+  <!-- OVERALL PROGRESS -->
+  <section class="total-bar-card">
+    <div class="total-row">
+      <div>
+        <span id="totalLabel" style="font-size:13px;color:var(--muted);font-weight:700;"></span>
+        <div class="total-val display" id="grandTotalText">0만 원</div>
+      </div>
+      <span class="lv-badge" id="levelBadge"></span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="grandBar"></div></div>
+    <div class="bar-meta">
+      <span id="grandPct">0%</span>
+      <span id="goalLabel"></span>
+    </div>
+  </section>
+
+  <!-- MONTH PICKER -->
+  <nav class="month-bar" aria-label="월 선택">
+    <button class="month-btn" id="prevMonth" aria-label="이전 달">‹</button>
+    <div class="month-center">
+      <div class="month-label display" id="monthLabel"></div>
+      <div class="month-count" id="monthStatus"></div>
+    </div>
+    <button class="month-btn" id="nextMonth" aria-label="다음 달">›</button>
+  </nav>
+
+  <!-- ① STAMP BOARD (built from server config) -->
+  <section class="cards-grid" id="cardsGrid"></section>
+
+  <!-- 1Y & 3Y SUMMARY -->
+  <section class="p-card butter">
+    <div class="card-head">
+      <div class="card-name" id="summaryTitle"></div>
+      <div class="card-amount display"><span id="summaryTotal"></span><span class="card-unit" id="summaryUnit"></span></div>
+    </div>
+    <div class="summary-grid" id="summaryItems"></div>
+    <div class="youth-row" id="youthRow"></div>
+    <div style="font-size:12px;color:#665734;font-weight:600;" id="bonusSummaryLine"></div>
+  </section>
+
+  <!-- ② OUR HOUSE MILESTONES -->
+  <section class="p-card mint">
+    <h2 class="sec-title display">
+      <span id="houseTitle"></span>
+      <span style="font-size:13px;font-family:'Pretendard';font-weight:700;color:var(--mint-deep);" id="houseCount"></span>
+    </h2>
+    <p class="sec-sub" id="houseNext"></p>
+    <div class="house-wrap">
+      <svg id="houseSvg" viewBox="0 0 360 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="360" height="190" rx="14" fill="#FCFBF7"/>
+        <rect x="0" y="132" width="360" height="58" fill="#EFE4D2"/>
+        <line x1="0" y1="132" x2="360" y2="132" stroke="#D8C9B0" stroke-width="2"/>
+        <rect x="138" y="20" width="84" height="62" rx="8" fill="#DCECF9" stroke="#C5B69F" stroke-width="3"/>
+        <line x1="180" y1="20" x2="180" y2="82" stroke="#fff" stroke-width="3"/>
+        <line x1="138" y1="51" x2="222" y2="51" stroke="#fff" stroke-width="3"/>
+        <g id="item_rug" opacity="0.16">
+          <ellipse cx="180" cy="158" rx="108" ry="20" fill="#F2D7DF" stroke="#C98A9E" stroke-width="2"/>
+        </g>
+        <g id="item_cat" opacity="0.16">
+          <rect x="28" y="128" width="44" height="10" rx="4" fill="#C9A882"/>
+          <rect x="46" y="76" width="8" height="56" fill="#B59168"/>
+          <rect x="26" y="70" width="48" height="10" rx="4" fill="#C9A882"/>
+          <rect x="34" y="42" width="32" height="28" rx="8" fill="#9FA3A8"/>
+          <circle cx="44" cy="54" r="2.2" fill="#222"/>
+          <circle cx="56" cy="54" r="2.2" fill="#222"/>
+          <path d="M36 42l3-8 7 8M64 42l-3-8-7 8" fill="#9FA3A8"/>
+        </g>
+        <g id="item_sofa" opacity="0.16">
+          <rect x="112" y="96" width="136" height="36" rx="12" fill="#9EC0DD" stroke="#5A83A8" stroke-width="2"/>
+          <rect x="104" y="114" width="152" height="28" rx="10" fill="#B5D1E8" stroke="#5A83A8" stroke-width="2"/>
+          <rect x="102" y="106" width="18" height="34" rx="7" fill="#8FB5D6"/>
+          <rect x="240" y="106" width="18" height="34" rx="7" fill="#8FB5D6"/>
+        </g>
+        <g id="item_table" opacity="0.16">
+          <rect x="140" y="148" width="80" height="10" rx="4" fill="#C79A6B"/>
+          <rect x="150" y="158" width="6" height="16" fill="#A0774E"/>
+          <rect x="204" y="158" width="6" height="16" fill="#A0774E"/>
+          <circle cx="172" cy="144" r="5" fill="#fff" stroke="#B84C6C" stroke-width="1.5"/>
+          <circle cx="188" cy="144" r="5" fill="#fff" stroke="#3B6DA6" stroke-width="1.5"/>
+        </g>
+        <g id="item_lamp" opacity="0.16">
+          <rect x="292" y="110" width="28" height="28" rx="6" fill="#D4846A"/>
+          <ellipse cx="306" cy="100" rx="18" ry="12" fill="#6AA885"/>
+          <ellipse cx="294" cy="92" rx="10" ry="14" transform="rotate(-18 294 92)" fill="#52916F"/>
+          <ellipse cx="318" cy="92" rx="10" ry="14" transform="rotate(18 318 92)" fill="#7CB996"/>
+        </g>
+        <g id="item_frame" opacity="0.16">
+          <rect x="256" y="26" width="66" height="44" rx="6" fill="#FFF7E2" stroke="#C98A1A" stroke-width="3"/>
+          <circle cx="274" cy="44" r="6" fill="#E891A7"/>
+          <path d="M262 62l16-14 14 10 12-12 12 16z" fill="#89B49D"/>
+        </g>
+        <g id="item_key" opacity="0.16">
+          <circle cx="72" cy="34" r="10" fill="none" stroke="#E0A11B" stroke-width="4.5"/>
+          <line x1="82" y1="34" x2="112" y2="34" stroke="#E0A11B" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="100" y1="34" x2="100" y2="43" stroke="#E0A11B" stroke-width="4" stroke-linecap="round"/>
+          <line x1="109" y1="34" x2="109" y2="43" stroke="#E0A11B" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="house-milestones" id="houseChips"></div>
+  </section>
+
+  <!-- ③ FIXED EXPENSES + WEEKLY LIVING EXPENSE -->
+  <section class="p-card pink">
+    <h2 class="sec-title display">
+      <span id="fixedTitle"></span>
+      <span style="font-size:13px;font-family:'Pretendard';font-weight:700;color:var(--pink-deep);" id="fixedCountText"></span>
+    </h2>
+    <p class="sec-sub" id="fixedSub"></p>
+    <div style="font-size:12.5px;font-weight:800;color:var(--pink-deep);margin-top:2px;" id="fixedCoupleLabel"></div>
+    <div style="display:flex;flex-direction:column;gap:7px;" id="fixedListCouple"></div>
+    <div style="font-size:12.5px;font-weight:800;color:var(--pink-deep);margin-top:4px;" id="fixedPersonalLabel"></div>
+    <div style="display:flex;flex-direction:column;gap:7px;" id="fixedListPersonal"></div>
+
+    <div style="height:1px;background:rgba(184,76,108,0.16);margin:4px 0;"></div>
+
+    <h2 class="sec-title display">
+      <span id="livingTitle"></span>
+      <span style="font-size:13px;font-family:'Pretendard';font-weight:700;color:var(--pink-deep);" id="monthLivingLeft"></span>
+    </h2>
+    <p class="sec-sub" id="livingSub"></p>
+    <div class="weeks-grid" id="weeksGrid"></div>
+  </section>
+
+  <!-- PERSONAL FREE SAVINGS -->
+  <section class="p-card sky">
+    <h2 class="sec-title display">
+      <span id="personalTitle"></span>
+      <span style="font-size:16px;color:var(--sky-deep);" id="personalTotalText"></span>
+    </h2>
+    <p class="sec-sub" id="personalSub"></p>
+    <div class="week-box">
+      <div class="week-top">
+        <span id="personalMonthLabel"></span>
+        <span class="week-left-num" style="color:var(--sky-deep);" id="personalMonthText"></span>
+      </div>
+      <div class="week-input-row">
+        <input class="week-input" id="personalInput" type="number" step="1" min="0" inputmode="decimal" aria-label="개인 저금 금액" />
+        <span style="font-size:13px;font-weight:700;color:var(--muted);">만</span>
+      </div>
+      <div class="quick-btns" id="personalQuick">
+        <button class="q-btn" data-padd="1">+1만</button>
+        <button class="q-btn" data-padd="5">+5만</button>
+        <button class="q-btn" data-padd="10">+10만</button>
+        <button class="q-btn" data-padd="reset">초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ MONTHLY REWARD ROULETTE -->
+  <section class="p-card butter">
+    <h2 class="sec-title display">
+      <span id="rouletteTitle"></span>
+      <span style="font-size:13px;font-family:'Pretendard';font-weight:700;color:var(--butter-deep);" id="rouletteBadge"></span>
+    </h2>
+    <div class="roulette-layout">
+      <div class="wheel-stage">
+        <div class="wheel-pointer"></div>
+        <svg id="wheelSvg" viewBox="0 0 240 240"></svg>
+        <button class="wheel-center-btn" id="spinBtn">돌리기</button>
+      </div>
+      <div class="spin-hint" id="spinHint"></div>
+      <div class="coupons-list" id="couponsList"></div>
+    </div>
+  </section>
+
+  <div class="footer-note" id="footerNote"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ===== Backend (Google Apps Script Web App). PIN is verified on the server only. =====
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxssMcZOiiI_xrjrRSZzlzXpaAbTvyzoitBwXrm60Oeuce-Gk-wRa4KtTUPBLj-Lf6Z/exec';
+  const PIN_KEY_SESSION = 'cs325_pin_s';
+  const PIN_KEY_LOCAL = 'cs325_pin_l';
+  const MONTH_IDX_KEY = 'cs_month_idx';
+  const THEMES = ['sky', 'pink'];
+
+  let CONFIG = null;
+  let STATE = {};
+  let REV = 0;
+  let UPDATED_AT = '';
+  let LAST_OK_MS = 0;
+  let PIN = '';
+  let pending = {};          // key -> string | null
+  let flushing = false;
+  let retryTimer = null;
+  let pollTimer = null;
+  let statusTimer = null;
+  let deferredRender = false;
+  let currentMonthIdx = Number(sessionStorage.getItem(MONTH_IDX_KEY) || 0);
+  let wheelAngle = 0;
+  let spinning = false;
+  let pinBuffer = '';
+  let lockBusy = false;
+
+  // ===== tiny helpers =====
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (n) => Number(n).toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2100);
+  }
+
+  function spawnHearts(x, y, count = 5) {
+    const syms = ['💕', '✨', '💛', '🐾'];
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('span');
+      s.className = 'pop-heart';
+      s.textContent = syms[i % syms.length];
+      s.style.left = (x + (Math.random() - 0.5) * 60) + 'px';
+      s.style.top = (y - 8 + (Math.random() - 0.5) * 20) + 'px';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 950);
+    }
+  }
+
+  function hopMascot() {
+    const m = $('mascot');
+    if (!m) return;
+    m.classList.remove('bounce');
+    void m.offsetWidth;
+    m.classList.add('bounce');
+  }
+
+  // ===== state helpers =====
+  const st = (k) => (Object.prototype.hasOwnProperty.call(STATE, k) ? STATE[k] : '');
+  const stNum = (k) => {
+    const n = parseFloat(st(k));
+    return Number.isFinite(n) ? n : 0;
+  };
+
+  function setLocal(key, value) {
+    if (value === null || value === undefined || value === '') {
+      delete STATE[key];
+      pending[key] = null;
+    } else {
+      STATE[key] = String(value);
+      pending[key] = String(value);
+    }
+    updateSyncText();
+    scheduleFlush(0);
+  }
+
+  // ===== API =====
+  async function apiGet(pin) {
+    const res = await fetch(API_URL + '?pin=' + encodeURIComponent(pin) + '&_=' + Date.now(), { method: 'GET', cache: 'no-store', redirect: 'follow' });
+    const text = await res.text();
+    try { return JSON.parse(text); } catch (e) { throw new Error('BAD_RESPONSE'); }
+  }
+
+  async function apiPost(pin, setObj) {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ pin: pin, set: setObj, who: 'web' }),
+      redirect: 'follow',
+      cache: 'no-store'
+    });
+    const text = await res.text();
+    try { return JSON.parse(text); } catch (e) { throw new Error('BAD_RESPONSE'); }
+  }
+
+  // ===== sync status UI =====
+  function setSync(kind, text) {
+    const dot = $('syncDot');
+    if (dot) dot.className = 'sync-dot' + (kind ? ' ' + kind : '');
+    if (text !== undefined) $('syncText').textContent = text;
+  }
+
+  function relTime(ms) {
+    if (!ms) return '';
+    const s = Math.max(0, Math.round((Date.now() - ms) / 1000));
+    if (s < 10) return '방금 갱신';
+    if (s < 60) return s + '초 전 갱신';
+    const m = Math.round(s / 60);
+    if (m < 60) return m + '분 전 갱신';
+    return Math.round(m / 60) + '시간 전 갱신';
+  }
+
+  function updateSyncText() {
+    if (!PIN) return;
+    if (Object.keys(pending).length > 0 || flushing) {
+      setSync('busy', '저장 중…');
+    } else if (LAST_OK_MS) {
+      setSync('ok', '실시간 연동됨 · ' + relTime(LAST_OK_MS));
+    }
+  }
+
+  function markOk() {
+    LAST_OK_MS = Date.now();
+    updateSyncText();
+  }
+
+  function markErr() {
+    setSync('err', '연결이 불안정해요 · 다시 시도 중');
+  }
+
+  // ===== flush pending patches =====
+  function scheduleFlush(delay) {
+    clearTimeout(scheduleFlush._t);
+    scheduleFlush._t = setTimeout(flushPending, delay || 0);
+  }
+
+  async function flushPending() {
+    if (flushing || !PIN) return;
+    const keys = Object.keys(pending);
+    if (keys.length === 0) { updateSyncText(); return; }
+    const snapshot = {};
+    for (const k of keys) snapshot[k] = pending[k];
+    flushing = true;
+    updateSyncText();
+    try {
+      const resp = await apiPost(PIN, snapshot);
+      flushing = false;
+      if (resp && resp.ok) {
+        // remove only the keys we sent if they still hold the same value locally
+        for (const k of keys) {
+          if (pending[k] === snapshot[k]) delete pending[k];
+        }
+        if (resp.state && typeof resp.state === 'object') STATE = resp.state;
+        // re-apply any newer local edits that were queued while this request was in flight
+        for (const k of Object.keys(pending)) {
+          if (pending[k] === null) delete STATE[k]; else STATE[k] = pending[k];
+        }
+        if (typeof resp.rev === 'number') REV = resp.rev;
+        if (resp.updatedAt) UPDATED_AT = resp.updatedAt;
+        markOk();
+        if (!isEditing()) renderAll();
+        if (Object.keys(pending).length > 0) scheduleFlush(0);
+      } else if (resp && resp.error === 'INVALID_PIN') {
+        onPinRejected();
+      } else {
+        throw new Error((resp && resp.error) || 'SAVE_FAILED');
+      }
+    } catch (e) {
+      flushing = false;
+      // put back keys that are not already replaced by newer local edits
+      for (const k of keys) {
+        if (!Object.prototype.hasOwnProperty.call(pending, k)) pending[k] = snapshot[k];
+      }
+      markErr();
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(flushPending, 3000);
+    }
+  }
+
+  function isEditing() {
+    const a = document.activeElement;
+    return !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) && !a.disabled;
+  }
+
+  // ===== polling =====
+  async function pollOnce(force) {
+    if (!PIN) return;
+    if (!force && document.hidden) return;
+    if (flushing || Object.keys(pending).length > 0) return;
+    try {
+      const resp = await apiGet(PIN);
+      if (resp && resp.ok) {
+        if (typeof resp.rev === 'number' && resp.rev !== REV) {
+          REV = resp.rev;
+          if (resp.state && typeof resp.state === 'object') STATE = resp.state;
+          if (resp.updatedAt) UPDATED_AT = resp.updatedAt;
+          if (isEditing()) deferredRender = true; else renderAll();
+        } else if (resp.updatedAt) {
+          UPDATED_AT = resp.updatedAt;
+        }
+        markOk();
+      } else if (resp && resp.error === 'INVALID_PIN') {
+        onPinRejected();
+      }
+    } catch (e) {
+      markErr();
+    }
+  }
+
+  function startSync() {
+    clearInterval(pollTimer);
+    clearInterval(statusTimer);
+    pollTimer = setInterval(() => pollOnce(false), 10000);
+    statusTimer = setInterval(() => { if (!flushing && Object.keys(pending).length === 0 && LAST_OK_MS) updateSyncText(); }, 15000);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) pollOnce(true);
+  });
+  window.addEventListener('focus', () => pollOnce(true));
+
+  // ===== lock screen =====
+  function renderPinDots() {
+    const dots = $('pinDots').children;
+    for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('filled', i < pinBuffer.length);
+    $('lockEnter').disabled = pinBuffer.length !== 4 || lockBusy;
+    $('lockError').textContent = '';
+  }
+
+  function shakeLock(msg) {
+    const card = $('lockCard');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    $('lockError').textContent = msg;
+  }
+
+  function pinPush(ch) {
+    if (lockBusy) return;
+    if (pinBuffer.length >= 4) return;
+    pinBuffer += ch;
+    renderPinDots();
+    if (pinBuffer.length === 4) setTimeout(() => submitPin(), 120);
+  }
+
+  function pinDel() {
+    if (lockBusy) return;
+    pinBuffer = pinBuffer.slice(0, -1);
+    renderPinDots();
+  }
+
+  $('keypad').addEventListener('click', (e) => {
+    const btn = e.target.closest('.key-btn');
+    if (!btn || btn.disabled) return;
+    const k = btn.dataset.key;
+    if (k === 'del') pinDel(); else if (k) pinPush(k);
+  });
+  $('lockEnter').addEventListener('click', () => submitPin());
+
+  document.addEventListener('keydown', (e) => {
+    if (!$('lock') || $('lock').hidden) return;
+    if (e.key >= '0' && e.key <= '9') { pinPush(e.key); e.preventDefault(); }
+    else if (e.key === 'Backspace') { pinDel(); e.preventDefault(); }
+    else if (e.key === 'Enter') { submitPin(); e.preventDefault(); }
+  });
+
+  async function submitPin() {
+    if (lockBusy) return;
+    if (pinBuffer.length !== 4) { shakeLock('4자리를 모두 입력해 주세요'); return; }
+    const pin = pinBuffer;
+    lockBusy = true;
+    $('lockEnter').disabled = true;
+    $('lockSub').textContent = '확인하는 중…';
+    try {
+      const resp = await apiGet(pin);
+      if (resp && resp.ok) {
+        PIN = pin;
+        if ($('rememberChk').checked) localStorage.setItem(PIN_KEY_LOCAL, pin); else localStorage.removeItem(PIN_KEY_LOCAL);
+        sessionStorage.setItem(PIN_KEY_SESSION, pin);
+        enterApp(resp);
+      } else if (resp && resp.error === 'INVALID_PIN') {
+        wrongPin();
+      } else {
+        lockBusy = false;
+        pinBuffer = '';
+        renderPinDots();
+        $('lockSub').textContent = '우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요';
+        shakeLock('서버 연결이 잠시 불안정해요. 다시 시도해 주세요');
+      }
+    } catch (e) {
+      lockBusy = false;
+      pinBuffer = '';
+      renderPinDots();
+      $('lockSub').textContent = '우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요';
+      shakeLock('인터넷 연결을 확인해 주세요');
+    }
+  }
+
+  function wrongPin() {
+    lockBusy = false;
+    pinBuffer = '';
+    renderPinDots();
+    $('lockSub').textContent = '우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요';
+    shakeLock('비밀번호가 맞지 않아요');
+  }
+
+  function onPinRejected() {
+    PIN = '';
+    lockBusy = false;
+    pinBuffer = '';
+    localStorage.removeItem(PIN_KEY_LOCAL);
+    sessionStorage.removeItem(PIN_KEY_SESSION);
+    clearInterval(pollTimer);
+    $('app').hidden = true;
+    $('lock').hidden = false;
+    renderPinDots();
+    $('lockSub').textContent = '우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요';
+    shakeLock('비밀번호가 바뀌었어요. 다시 입력해 주세요');
+  }
+
+  function logout() {
+    PIN = '';
+    CONFIG = null;
+    STATE = {};
+    pending = {};
+    localStorage.removeItem(PIN_KEY_LOCAL);
+    sessionStorage.removeItem(PIN_KEY_SESSION);
+    clearInterval(pollTimer);
+    clearInterval(statusTimer);
+    $('app').hidden = true;
+    $('lock').hidden = false;
+    pinBuffer = '';
+    lockBusy = false;
+    renderPinDots();
+  }
+  $('logoutBtn').addEventListener('click', logout);
+  $('refreshBtn').addEventListener('click', () => { pollOnce(true); toast('새로고침 중…'); });
+
+  // ===== app boot =====
+  function enterApp(resp) {
+    CONFIG = resp.config || {};
+    STATE = resp.state || {};
+    REV = typeof resp.rev === 'number' ? resp.rev : 0;
+    UPDATED_AT = resp.updatedAt || '';
+    lockBusy = false;
+    pinBuffer = '';
+    $('lock').hidden = true;
+    $('app').hidden = false;
+    window.scrollTo(0, 0);
+    applyStaticText();
+    buildCards();
+    buildWheel();
+    renderAll();
+    markOk();
+    startSync();
+  }
+
+  function applyStaticText() {
+    const c = CONFIG;
+    const hero = c.hero || {};
+    document.title = hero.title || '325 저축 도장판';
+    $('heroPill').textContent = hero.pill || '';
+    $('heroAmount').textContent = hero.amount || '';
+    $('heroSymbol').textContent = hero.symbol || '';
+    $('heroSub').textContent = hero.sub || '';
+    $('totalLabel').textContent = hero.totalLabel || '';
+    $('goalLabel').textContent = hero.goalLabel || '';
+
+    const sm = c.summary || {};
+    $('summaryTitle').textContent = sm.title || '';
+    $('summaryTotal').textContent = sm.total || '';
+    $('summaryUnit').textContent = sm.unit || '';
+    const itemsEl = $('summaryItems');
+    itemsEl.innerHTML = '';
+    (sm.items || []).forEach((it) => {
+      const d = document.createElement('div');
+      d.className = 'summary-item';
+      d.innerHTML = '<span><i class="dot" style="background:' + esc(it.color || 'var(--sky-deep)') + '"></i>' + esc(it.label) + '</span><strong>' + esc(it.value) + '</strong>';
+      itemsEl.appendChild(d);
+    });
+    const yEl = $('youthRow');
+    yEl.innerHTML = '';
+    (sm.youth || []).forEach((y) => {
+      const d = document.createElement('div');
+      d.className = 'youth-pill';
+      d.innerHTML = '<span>' + esc(y.label) + '</span><strong>' + esc(y.value) + '</strong>';
+      yEl.appendChild(d);
+    });
+
+    $('houseTitle').textContent = (c.house || {}).title || '';
+
+    const fx = c.fixed || {};
+    $('fixedTitle').textContent = fx.title || '';
+    $('fixedSub').innerHTML = fx.sub || '';
+    $('fixedCoupleLabel').textContent = fx.coupleLabel || '';
+    $('fixedPersonalLabel').textContent = fx.personalLabel || '';
+
+    const lv = c.living || {};
+    $('livingTitle').textContent = lv.title || '';
+    $('livingSub').innerHTML = lv.sub || '';
+
+    const ps = c.personal || {};
+    $('personalTitle').textContent = ps.title || '';
+    $('personalSub').textContent = ps.sub || '';
+    $('personalInput').placeholder = ps.placeholder || '';
+
+    $('rouletteTitle').textContent = (c.roulette || {}).title || '';
+    $('footerNote').textContent = c.footer || '';
+
+    $('mascot').onclick = (e) => {
+      hopMascot();
+      spawnHearts(e.clientX || window.innerWidth - 90, e.clientY || 90, 5);
+      const msgs = c.mascotMessages || ['할 수 있다!'];
+      toast(msgs[Math.floor(Math.random() * msgs.length)]);
+    };
+  }
+
+  function buildCards() {
+    const c = CONFIG;
+    const grid = $('cardsGrid');
+    grid.innerHTML = '';
+    const people = c.people || {};
+    const slots = c.slots || [];
+    const keys = Object.keys(people);
+    keys.forEach((pk, idx) => {
+      const p = people[pk];
+      const theme = THEMES[idx % THEMES.length];
+      const deepVar = theme === 'sky' ? 'var(--sky-deep)' : 'var(--pink-deep)';
+      const art = document.createElement('article');
+      art.className = 'p-card ' + theme;
+
+      let html = '' +
+        '<div class="card-head">' +
+          '<div>' +
+            '<div class="card-name">' + esc(p.name) + '</div>' +
+            '<div class="card-amount display">' + esc(p.cardAmount) + '<span class="card-unit">' + esc(p.cardUnit || '') + '</span></div>' +
+          '</div>' +
+          '<div style="font-size:13px;font-weight:700;color:' + deepVar + ';" id="sum_' + pk + '"></div>' +
+        '</div>' +
+        '<div class="mini-track"><div class="mini-fill" id="bar_' + pk + '"></div></div>';
+
+      if (p.groupIds && p.groupIds.length) {
+        html += '<div class="stamp-group-label"><span>' + esc(p.groupLabel || '') + '</span><span>' + esc(p.groupSub || '') + '</span></div>' +
+          '<div class="chips-4" id="chips_' + pk + '"></div>';
+      }
+      (p.rowIds || []).forEach((sid) => {
+        const s = slots.find((x) => x.id === sid);
+        if (!s) return;
+        html += '<button class="stamp stamp-row" data-slot="' + esc(s.id) + '">' +
+          '<span>' + esc(s.label) + ' · <strong>' + esc(s.amt) + '만</strong></span>' +
+          '<span class="stamp-check"></span></button>';
+      });
+
+      if (p.showMiniSummary) {
+        html += '<div class="mini-summary-box">' +
+          '<div class="mini-summary-row"><span>' + esc(p.fixedLabel || '') + '</span><span style="color:' + deepVar + ';" id="fixedSummaryMini"></span></div>' +
+          '<div class="mini-summary-row"><span>' + esc(p.livingLabel || '') + '</span><span style="color:' + deepVar + ';" id="livingSummaryMini"></span></div>' +
+          '</div>';
+      }
+
+      art.innerHTML = html;
+      art.dataset.person = pk;
+      grid.appendChild(art);
+
+      // chips
+      if (p.groupIds && p.groupIds.length) {
+        const chipsEl = art.querySelector('#chips_' + pk);
+        p.groupIds.forEach((sid) => {
+          const s = slots.find((x) => x.id === sid);
+          if (!s) return;
+          const b = document.createElement('button');
+          b.className = 'stamp';
+          b.dataset.slot = s.id;
+          b.setAttribute('aria-label', s.aria || (s.label + ' 도장'));
+          chipsEl.appendChild(b);
+        });
+      }
+      art.querySelectorAll('.stamp').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const sid = btn.dataset.slot;
+          const s = slots.find((x) => x.id === sid);
+          if (s) toggleSlot(curMonth(), s.id, s.amt, e);
+        });
+      });
+    });
+  }
+
+  // ===== month =====
+  const months = () => (CONFIG && CONFIG.period && CONFIG.period.months) || [];
+  const curMonth = () => { const m = months(); return m[currentMonthIdx] || m[0] || ''; };
+  const monthText = (ym) => { const [y, m] = String(ym).split('-'); return y + '년 ' + Number(m) + '월'; };
+
+  function getSlotDone(ym, id) { return st('stamp:' + ym + ':' + id) === '1'; }
+  function getWeekSpent(ym, w) { const n = parseFloat(st('live:' + ym + ':w' + w)); return Number.isFinite(n) && n >= 0 ? n : 0; }
+  function getWeekBanked(ym, w) { const n = parseFloat(st('bank:' + ym + ':w' + w)); return Number.isFinite(n) && n > 0 ? n : 0; }
+  function getFixedDone(ym, id) { return st('fixed:' + ym + ':' + id) === '1'; }
+  function getPersonalAmt(ym) { const n = parseFloat(st('personal:' + ym)); return Number.isFinite(n) && n > 0 ? n : 0; }
+
+  function getAllTotals() {
+    const slots = CONFIG.slots || [];
+    let stampedTotal = 0, bonusTotal = 0;
+    for (const ym of months()) {
+      for (const s of slots) if (getSlotDone(ym, s.id)) stampedTotal += Number(s.amt) || 0;
+      for (let w = 1; w <= 4; w++) bonusTotal += getWeekBanked(ym, w);
+    }
+    return { stampedTotal, bonusTotal, grand: Math.round((stampedTotal + bonusTotal) * 10) / 10 };
+  }
+
+  function renderMonthHeader() {
+    const ym = curMonth();
+    const slots = CONFIG.slots || [];
+    $('monthLabel').textContent = monthText(ym);
+    let doneCount = 0, mSum = 0;
+    for (const s of slots) if (getSlotDone(ym, s.id)) { doneCount++; mSum += Number(s.amt) || 0; }
+    $('monthStatus').textContent = '이달 도장 ' + doneCount + ' / ' + slots.length + '개 · ' + fmt(mSum) + '만 원';
+  }
+
+  function renderStamps() {
+    const ym = curMonth();
+    const slots = CONFIG.slots || [];
+    const people = CONFIG.people || {};
+    Object.keys(people).forEach((pk) => {
+      const p = people[pk];
+      let sum = 0;
+      for (const s of slots) {
+        if (s.who !== pk) continue;
+        const done = getSlotDone(ym, s.id);
+        if (done) sum += Number(s.amt) || 0;
+      }
+      if (p.groupIds && p.groupIds.length) {
+        const chipsEl = $('chips_' + pk);
+        if (chipsEl) {
+          [...chipsEl.children].forEach((btn) => {
+            const s = slots.find((x) => x.id === btn.dataset.slot);
+            if (!s) return;
+            const done = getSlotDone(ym, s.id);
+            btn.className = 'stamp' + (done ? ' done' : '');
+            btn.textContent = done ? '✓ ' + s.label : s.label;
+          });
+        }
+      }
+      const card = document.querySelector('.p-card[data-person="' + pk + '"]');
+      if (card) {
+        card.querySelectorAll('button.stamp-row').forEach((el) => {
+          const s = slots.find((x) => x.id === el.dataset.slot);
+          if (!s) return;
+          const done = getSlotDone(ym, s.id);
+          el.classList.toggle('done', done);
+          const chk = el.querySelector('.stamp-check');
+          if (chk) chk.textContent = done ? '✓' : '';
+        });
+      }
+      const sumEl = $('sum_' + pk);
+      if (sumEl) sumEl.textContent = String(p.sumText || '{v}').replace('{v}', fmt(sum));
+      const bar = $('bar_' + pk);
+      if (bar) bar.style.width = Math.min(100, (sum / (Number(p.monthly) || 1)) * 100) + '%';
+    });
+  }
+
+  function toggleSlot(ym, id, amt, e) {
+    const key = 'stamp:' + ym + ':' + id;
+    const was = st(key) === '1';
+    if (was) {
+      setLocal(key, null);
+      toast(amt + '만 원 도장 해제');
+    } else {
+      setLocal(key, '1');
+      hopMascot();
+      spawnHearts((e && e.clientX) || window.innerWidth / 2, (e && e.clientY) || 220, 6);
+      const slots = CONFIG.slots || [];
+      const doneCount = slots.filter((s) => getSlotDone(ym, s.id)).length;
+      if (doneCount === slots.length) {
+        toast('🎉 ' + monthText(ym) + ' ' + (CONFIG.hero && CONFIG.hero.amount ? CONFIG.hero.amount : '') + ' 완주! 룰렛 오픈!');
+        spawnHearts(window.innerWidth / 2, window.innerHeight * 0.38, 12);
+      } else {
+        toast('도장 쾅! +' + fmt(amt) + '만 원 적립');
+      }
+    }
+    renderAll();
+  }
+
+  function renderGrandAndHouse() {
+    const c = CONFIG;
+    const hero = c.hero || {};
+    const goal = Number(hero.goalTotal) || 1;
+    const { bonusTotal, grand } = getAllTotals();
+    $('grandTotalText').textContent = fmt(grand) + '만 원';
+    const pct = Math.min(100, Math.round((grand / goal) * 1000) / 10);
+    $('grandBar').style.width = pct + '%';
+    $('grandPct').textContent = pct + '%';
+
+    const sm = c.summary || {};
+    $('bonusSummaryLine').textContent = (sm.bonusPrefix || '') + fmt(bonusTotal) + (sm.bonusSuffix || '');
+
+    let lv = '';
+    for (const item of (c.levels || [])) if (grand >= Number(item.min)) lv = item.text;
+    $('levelBadge').textContent = lv;
+
+    let unlocked = 0, nextM = null;
+    const chips = $('houseChips');
+    chips.innerHTML = '';
+    const list = c.milestones || [];
+    for (const m of list) {
+      const ok = grand >= Number(m.target);
+      if (ok) unlocked++; else if (!nextM) nextM = m;
+      const g = $(m.svgId);
+      if (g) g.setAttribute('opacity', ok ? '1' : '0.16');
+      const chip = document.createElement('div');
+      chip.className = 'm-chip' + (ok ? ' unlocked' : '');
+      chip.innerHTML = '<b>' + (ok ? '✓ ' : '') + esc(m.name) + '</b><span>' + fmt(m.target) + '만</span>';
+      chips.appendChild(chip);
+    }
+    const house = c.house || {};
+    $('houseCount').textContent = unlocked + ' / ' + list.length + ' 오픈';
+    if (nextM) {
+      $('houseNext').textContent = (house.nextText || '').replace('{name}', nextM.name).replace('{left}', fmt(Math.max(0, Number(nextM.target) - grand)));
+    } else if (list.length) {
+      $('houseNext').textContent = house.doneText || '';
+    } else {
+      $('houseNext').textContent = house.firstText || '';
+    }
+  }
+
+  function renderFixed() {
+    const ym = curMonth();
+    const fx = CONFIG.fixed || {};
+    const renderGroup = (el, items) => {
+      el.innerHTML = '';
+      let paid = 0;
+      for (const item of (items || [])) {
+        const done = getFixedDone(ym, item.id);
+        if (done) paid += Number(item.amt) || 0;
+        const btn = document.createElement('button');
+        btn.className = 'stamp stamp-row' + (done ? ' done' : '');
+        btn.innerHTML = '<span>' + esc(item.label) + ' · <strong>' + esc(item.amt) + '만</strong></span><span class="stamp-check">' + (done ? '✓' : '') + '</span>';
+        btn.onclick = (e) => {
+          const key = 'fixed:' + ym + ':' + item.id;
+          if (done) {
+            setLocal(key, null);
+            toast(item.label + ' 납부 해제');
+          } else {
+            setLocal(key, '1');
+            spawnHearts((e && e.clientX) || window.innerWidth / 2, (e && e.clientY) || 360, 4);
+            toast(item.label + ' ' + item.amt + '만 납부 체크!');
+          }
+          renderAll();
+        };
+        el.appendChild(btn);
+      }
+      return paid;
+    };
+    const paidCouple = renderGroup($('fixedListCouple'), fx.couple);
+    const paidPersonal = renderGroup($('fixedListPersonal'), fx.personal);
+    $('fixedCountText').textContent = (paidCouple + paidPersonal) + ' / ' + fx.total + '만 납부';
+    const mini = $('fixedSummaryMini');
+    if (mini) mini.textContent = paidCouple + ' / ' + fx.coupleTotal + '만 · 개인 ' + paidPersonal + ' / ' + fx.personalTotal + '만';
+  }
+
+  function renderWeeks() {
+    const ym = curMonth();
+    const lv = CONFIG.living || {};
+    const weekly = Number(lv.weekly) || 0;
+    const weeks = Number(lv.weeks) || 4;
+    const totalBudget = Number(lv.total) || 0;
+    const grid = $('weeksGrid');
+    grid.innerHTML = '';
+    let monthSpent = 0;
+
+    for (let w = 1; w <= weeks; w++) {
+      const spent = getWeekSpent(ym, w);
+      const banked = getWeekBanked(ym, w);
+      const left = Math.round((weekly - spent) * 10) / 10;
+      monthSpent += spent;
+
+      const box = document.createElement('div');
+      box.className = 'week-box';
+
+      const leftText = banked > 0
+        ? (lv.bankedText || '+{n}').replace('{n}', fmt(banked))
+        : left >= 0 ? '남음 ' + fmt(left) + '만' : '초과 ' + fmt(Math.abs(left)) + '만';
+      const leftCls = banked > 0 ? 'banked' : left < 0 ? 'over' : '';
+
+      box.innerHTML = '' +
+        '<div class="week-top">' +
+          '<span>' + esc((lv.weekLabel || '{w}주차').replace('{w}', w)) + '</span>' +
+          '<span class="week-left-num ' + leftCls + '">' + leftText + '</span>' +
+        '</div>' +
+        '<div class="week-input-row">' +
+          '<input class="week-input" type="number" step="0.5" min="0" inputmode="decimal" placeholder="' + esc(lv.weekSpentPlaceholder || '') + '" value="' + esc(st('live:' + ym + ':w' + w)) + '" aria-label="' + w + '주차 지출" />' +
+          '<span style="font-size:13px;font-weight:700;color:var(--muted);">만</span>' +
+        '</div>' +
+        '<div class="quick-btns">' +
+          '<button class="q-btn" data-add="1">+1만</button>' +
+          '<button class="q-btn" data-add="3">+3만</button>' +
+          '<button class="q-btn" data-add="5">+5만</button>' +
+          '<button class="q-btn" data-add="reset">초기화</button>' +
+        '</div>';
+
+      const input = box.querySelector('.week-input');
+      input.onchange = () => {
+        const val = input.value.trim();
+        if (val === '') setLocal('live:' + ym + ':w' + w, null);
+        else setLocal('live:' + ym + ':w' + w, val);
+        renderAll();
+      };
+      input.onblur = () => { if (deferredRender) { deferredRender = false; renderAll(); } };
+
+      box.querySelectorAll('.q-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const add = btn.dataset.add;
+          if (add === 'reset') {
+            setLocal('live:' + ym + ':w' + w, null);
+            setLocal('bank:' + ym + ':w' + w, null);
+            toast((lv.weekResetToast || '{w}주차 기록 초기화').replace('{w}', w));
+          } else {
+            const next = Math.round((getWeekSpent(ym, w) + Number(add)) * 10) / 10;
+            setLocal('live:' + ym + ':w' + w, next);
+          }
+          renderAll();
+        };
+      });
+
+      const bankBtn = document.createElement('button');
+      if (banked > 0) {
+        bankBtn.className = 'bank-btn undo';
+        bankBtn.textContent = (lv.bankUndoText || '적립 취소 (+{n}만)').replace('{n}', fmt(banked));
+        bankBtn.onclick = () => {
+          setLocal('bank:' + ym + ':w' + w, null);
+          toast((lv.bankUndoToast || '{w}주차 적립 취소').replace('{w}', w));
+          renderAll();
+        };
+      } else {
+        bankBtn.className = 'bank-btn';
+        bankBtn.disabled = left <= 0;
+        bankBtn.textContent = left > 0 ? (lv.bankBtnText || '남은 {n}만!').replace('{n}', fmt(left)) : (lv.bankBtnDone || '예산을 다 썼어요');
+        bankBtn.onclick = (e) => {
+          setLocal('bank:' + ym + ':w' + w, left);
+          hopMascot();
+          spawnHearts((e && e.clientX) || window.innerWidth / 2, (e && e.clientY) || 420, 7);
+          toast((lv.bankToast || '+{n}만 원 쏙!').replace('{n}', fmt(left)));
+          renderAll();
+        };
+      }
+      box.appendChild(bankBtn);
+      grid.appendChild(box);
+    }
+
+    const totalLeft = Math.round((totalBudget - monthSpent) * 10) / 10;
+    $('monthLivingLeft').textContent = totalLeft >= 0 ? '남은 돈 ' + fmt(totalLeft) + '만' : '초과 ' + fmt(Math.abs(totalLeft)) + '만';
+    const mini = $('livingSummaryMini');
+    if (mini) mini.textContent = totalLeft >= 0 ? fmt(totalLeft) + ' / ' + totalBudget + '만 남음' : fmt(Math.abs(totalLeft)) + '만 초과';
+  }
+
+  function buildWheel() {
+    const svg = $('wheelSvg');
+    const rewards = CONFIG.rewards || [];
+    const cx = 120, cy = 120, r = 114;
+    const step = (2 * Math.PI) / rewards.length;
+    let html = '';
+    rewards.forEach((rw, i) => {
+      const a0 = i * step - Math.PI / 2;
+      const a1 = a0 + step;
+      const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+      const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      html += '<path d="M' + cx + ',' + cy + ' L' + x0 + ',' + y0 + ' A' + r + ',' + r + ' 0 0,1 ' + x1 + ',' + y1 + ' Z" fill="' + esc(rw.color) + '" stroke="#FFFFFF" stroke-width="3"/>';
+      const am = a0 + step / 2;
+      const tx = cx + 72 * Math.cos(am);
+      const ty = cy + 72 * Math.sin(am);
+      const deg = (am * 180) / Math.PI + 90;
+      const lines = String(rw.label || '').split('\n');
+      html += '<g transform="translate(' + tx + ',' + ty + ') rotate(' + deg + ')">' +
+        '<text text-anchor="middle" fill="#22201E" font-size="11.5" font-weight="800" font-family="Pretendard, sans-serif">' +
+        '<tspan x="0" y="-3">' + esc(lines[0] || '') + '</tspan>' +
+        '<tspan x="0" y="12">' + esc(lines[1] || '') + '</tspan>' +
+        '</text></g>';
+    });
+    html += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#FFFFFF" stroke-width="5"/>';
+    svg.innerHTML = html;
+  }
+
+  function renderRoulette() {
+    const ym = curMonth();
+    const c = CONFIG;
+    const ro = c.roulette || {};
+    const slots = c.slots || [];
+    const doneCount = slots.filter((s) => getSlotDone(ym, s.id)).length;
+    const saved = st('reward:' + ym);
+    const badge = $('rouletteBadge');
+    const hint = $('spinHint');
+    const btn = $('spinBtn');
+
+    if (doneCount === slots.length && !saved) {
+      badge.textContent = ro.openBadge || '';
+      hint.textContent = ro.openHint || '';
+      btn.disabled = false;
+    } else if (doneCount === slots.length && saved) {
+      badge.textContent = ro.doneBadge || '';
+      hint.textContent = (ro.doneHint || '').replace('{month}', monthText(ym)).replace('{name}', saved.split('|')[0]);
+      btn.disabled = false;
+    } else {
+      badge.textContent = (ro.badgeIdle || '').replace('{n}', doneCount);
+      hint.textContent = ro.progressHint || '';
+      btn.disabled = false;
+    }
+
+    const list = $('couponsList');
+    list.innerHTML = '';
+    for (const m of months()) {
+      const val = st('reward:' + m);
+      if (!val) continue;
+      const [name, state] = val.split('|');
+      const used = state === 'used';
+      const row = document.createElement('div');
+      row.className = 'coupon' + (used ? ' used' : '');
+      row.innerHTML = '<span>' + esc(monthText(m)) + ' · ' + esc(name) + '</span>';
+      const cb = document.createElement('button');
+      cb.className = 'coupon-btn';
+      cb.textContent = used ? '사용 완료' : '사용 처리';
+      cb.onclick = () => {
+        setLocal('reward:' + m, name + '|' + (used ? 'new' : 'used'));
+        renderRoulette();
+      };
+      row.appendChild(cb);
+      list.appendChild(row);
+    }
+  }
+
+  function spinWheel() {
+    if (spinning) return;
+    const rewards = CONFIG.rewards || [];
+    if (!rewards.length) return;
+    spinning = true;
+    const ym = curMonth();
+    const slots = CONFIG.slots || [];
+    const doneCount = slots.filter((s) => getSlotDone(ym, s.id)).length;
+    const idx = Math.floor(Math.random() * rewards.length);
+    const slice = 360 / rewards.length;
+    const targetMod = 360 - (idx * slice + slice / 2);
+    const extra = 360 * 5;
+    wheelAngle = wheelAngle - (wheelAngle % 360) + extra + targetMod;
+
+    const svg = $('wheelSvg');
+    svg.style.transform = 'rotate(' + wheelAngle + 'deg)';
+    $('spinBtn').disabled = true;
+
+    setTimeout(() => {
+      spinning = false;
+      const picked = rewards[idx];
+      if (doneCount === slots.length) {
+        setLocal('reward:' + ym, picked.short + '|new');
+        toast('🎉 ' + monthText(ym) + ' 보상: ' + picked.short + '!');
+        spawnHearts(window.innerWidth / 2, window.innerHeight * 0.65, 10);
+      } else {
+        toast('미리보기 결과: ' + picked.short + '!');
+      }
+      renderRoulette();
+    }, 3900);
+  }
+
+  function renderPersonal() {
+    const ym = curMonth();
+    let total = 0;
+    for (const m of months()) total += getPersonalAmt(m);
+    const mAmt = getPersonalAmt(ym);
+    $('personalMonthLabel').textContent = monthText(ym) + ' 적립';
+    $('personalMonthText').textContent = fmt(mAmt) + '만 원';
+    $('personalTotalText').textContent = '누적 ' + fmt(total) + '만 원';
+    const inp = $('personalInput');
+    if (document.activeElement !== inp) inp.value = st('personal:' + ym);
+    inp.onchange = () => {
+      const v = inp.value.trim();
+      if (v === '') setLocal('personal:' + ym, null);
+      else setLocal('personal:' + ym, v);
+      renderPersonal();
+      toast('개인 저금 저장됐어요!');
+    };
+    inp.onblur = () => { if (deferredRender) { deferredRender = false; renderAll(); } };
+    document.querySelectorAll('[data-padd]').forEach((btn) => {
+      btn.onclick = (e) => {
+        const a = btn.dataset.padd;
+        if (a === 'reset') {
+          setLocal('personal:' + ym, null);
+          toast(monthText(ym) + ' 개인 저금 초기화');
+        } else {
+          const next = Math.round((getPersonalAmt(ym) + Number(a)) * 10) / 10;
+          setLocal('personal:' + ym, next);
+          hopMascot();
+          spawnHearts((e && e.clientX) || window.innerWidth / 2, (e && e.clientY) || 500, 5);
+          toast('개인 저금 +' + a + '만 원!');
+        }
+        renderPersonal();
+      };
+    });
+  }
+
+  function renderAll() {
+    if (!CONFIG) return;
+    if (currentMonthIdx < 0 || currentMonthIdx >= months().length) currentMonthIdx = 0;
+    renderMonthHeader();
+    renderStamps();
+    renderGrandAndHouse();
+    renderFixed();
+    renderWeeks();
+    renderPersonal();
+    renderRoulette();
+  }
+
+  $('prevMonth').onclick = () => {
+    currentMonthIdx = (currentMonthIdx + months().length - 1) % months().length;
+    sessionStorage.setItem(MONTH_IDX_KEY, currentMonthIdx);
+    renderAll();
+  };
+  $('nextMonth').onclick = () => {
+    currentMonthIdx = (currentMonthIdx + 1) % months().length;
+    sessionStorage.setItem(MONTH_IDX_KEY, currentMonthIdx);
+    renderAll();
+  };
+  $('spinBtn').onclick = spinWheel;
+
+  // ===== auto-login with remembered pin =====
+  (async function boot() {
+    renderPinDots();
+    const remembered = localStorage.getItem(PIN_KEY_LOCAL) || sessionStorage.getItem(PIN_KEY_SESSION);
+    if (remembered && /^[0-9]{4}$/.test(remembered)) {
+      lockBusy = true;
+      $('lockSub').textContent = '확인하는 중…';
+      try {
+        const resp = await apiGet(remembered);
+        if (resp && resp.ok) {
+          PIN = remembered;
+          lockBusy = false;
+          enterApp(resp);
+          return;
+        }
+      } catch (e) {}
+      lockBusy = false;
+      localStorage.removeItem(PIN_KEY_LOCAL);
+      sessionStorage.removeItem(PIN_KEY_SESSION);
+      $('lockSub').textContent = '우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요';
+    }
+  })();
+})();
+</script>
+</body>
+</html>
