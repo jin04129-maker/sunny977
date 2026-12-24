@@ -129,7 +129,7 @@
 
   .lock-sub {
     margin: 0;
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--muted);
     font-weight: 600;
   }
@@ -910,7 +910,7 @@
   <div class="lock-card" id="lockCard">
     <img class="lock-mascot" src="mascot.png" alt="토끼와 고양이" />
     <h1 class="lock-title display">325 저축 도장판</h1>
-    <p class="lock-sub" id="lockSub">우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요</p>
+    <p class="lock-sub" id="lockSub">우리 둘만의 저축 도장판 · 비밀번호 4자리</p>
     <div class="pin-dots" id="pinDots"><span></span><span></span><span></span><span></span></div>
     <div class="keypad" id="keypad">
       <button class="key-btn" data-key="1">1</button>
@@ -1142,6 +1142,7 @@
   const PIN_KEY_LOCAL = 'cs325_pin_l';
   const MONTH_IDX_KEY = 'cs_month_idx';
   const THEMES = ['sky', 'pink'];
+  const LOCK_SUB = '우리 둘만의 저축 도장판 · 비밀번호 4자리';
 
   let CONFIG = null;
   let STATE = {};
@@ -1424,14 +1425,14 @@
         lockBusy = false;
         pinBuffer = '';
         renderPinDots();
-        $('lockSub').textContent = '우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요';
+        $('lockSub').textContent = LOCK_SUB;
         shakeLock('서버 연결이 잠시 불안정해요. 다시 시도해 주세요');
       }
     } catch (e) {
       lockBusy = false;
       pinBuffer = '';
       renderPinDots();
-      $('lockSub').textContent = '우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요';
+      $('lockSub').textContent = LOCK_SUB;
       shakeLock('인터넷 연결을 확인해 주세요');
     }
   }
@@ -1440,7 +1441,7 @@
     lockBusy = false;
     pinBuffer = '';
     renderPinDots();
-    $('lockSub').textContent = '우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요';
+    $('lockSub').textContent = LOCK_SUB;
     shakeLock('비밀번호가 맞지 않아요');
   }
 
@@ -1454,7 +1455,7 @@
     $('app').hidden = true;
     $('lock').hidden = false;
     renderPinDots();
-    $('lockSub').textContent = '우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요';
+    $('lockSub').textContent = LOCK_SUB;
     shakeLock('비밀번호가 바뀌었어요. 다시 입력해 주세요');
   }
 
@@ -1471,6 +1472,7 @@
     $('lock').hidden = false;
     pinBuffer = '';
     lockBusy = false;
+    $('lockSub').textContent = LOCK_SUB;
     renderPinDots();
   }
   $('logoutBtn').addEventListener('click', logout);
@@ -2076,7 +2078,7 @@
       lockBusy = false;
       localStorage.removeItem(PIN_KEY_LOCAL);
       sessionStorage.removeItem(PIN_KEY_SESSION);
-      $('lockSub').textContent = '우리 둘만의 저축 도장판 · 비밀번호 4자리를 입력해 주세요';
+      $('lockSub').textContent = LOCK_SUB;
     }
   })();
 })();
