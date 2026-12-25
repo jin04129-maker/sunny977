@@ -124,7 +124,7 @@ let LIVE=[],SAVE=[],GOODS=[],EX=[],IN=[];
 let R=[],goal={f:0,l:0,plan:null},Y,M,base=1,sel=null,lim=40,busy=false;
 const key=(y,m,d)=>y*10000+m*100+d,kd=d=>key(d.getFullYear(),d.getMonth()+1,d.getDate());
 const out=r=>r.c&&r.c!=='X'&&r.c!=='수익'&&!SAVE.includes(r.c),sum=(a,f)=>a.reduce((s,r)=>s+(f(r)?r.p:0),0);
-const isF=r=>r.c===CFG.food,isL=r=>LIVE.includes(r.s)&&out(r);
+const isF=r=>r.c===CFG.food,isL=r=>(LIVE.includes(r.s)||LIVE.includes(r.c))&&out(r);
 const range=(y,m)=>[new Date(y,m-1,base),new Date(y,m,base-1)];
 const pick=(y,m)=>{const[a,b]=range(y,m).map(kd);return R.filter(r=>r.k>=a&&r.k<=b)};
 const say=(t,bad)=>{$('st').textContent=t;$('st').className=bad?'bad':''};
@@ -209,7 +209,9 @@ function tips(A,a,b){
 function tab(){const v=TOP==='save'?4:SUB;for(const i of[1,2,3,4])$('v'+i).hidden=i!==v;for(const i of[1,2,3])i===SUB?$('t'+i).setAttribute('aria-current','page'):$('t'+i).removeAttribute('aria-current');
   $('subs').hidden=TOP==='save';for(const[k,i]of[['home','th'],['me','tm'],['save','ts']])k===TOP?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');$('nm').textContent={home:'홈 가계부',me:'개인 가계부',save:'저축'}[TOP]}
 // 두 가계부를 미리 다 받아 두고 탭만 바꿔요. 저축은 주인이면 개인, 아니면 홈 내역으로 보여요
-function top_(k){TOP=k;KIND=k==='save'?(OWN?'me':'home'):k;const d=DATA[KIND];R=d.R;goal=d.goal??goal;sel=null;lim=40;tab();say(d.msg,d.bad);cats();if(R.length&&!Y)last();draw();near();if(!R.length&&d.done)$('ttl').textContent='아직 비어 있어요'}
+// 생활비로 셀 분류는 엑셀 달력의 안내 문장에서 읽어요
+function live(){LIVE=goal.live??CFG?.live??[];$('lv').textContent=LIVE.length?` 생활비는 ${LIVE.join(', ')}만 세요.`:''}
+function top_(k){TOP=k;KIND=k==='save'?(OWN?'me':'home'):k;const d=DATA[KIND];R=d.R;goal=d.goal??goal;live();sel=null;lim=40;tab();say(d.msg,d.bad);cats();if(R.length&&!Y)last();draw();near();if(!R.length&&d.done)$('ttl').textContent='아직 비어 있어요'}
 const last=()=>{const l=R.reduce((m,r)=>Math.max(m,r.k),0);Y=Math.floor(l/10000);M=Math.floor(l/100)%100};
 const near=()=>document.querySelectorAll('.scroll').forEach(e=>{const n=e.querySelector('td.now');if(n&&e.clientWidth)e.scrollLeft=n.offsetLeft+n.offsetWidth-e.clientWidth+8});
 for(const i of[1,2,3])$('t'+i).onclick=()=>{SUB=i;tab();near()};$('th').onclick=()=>top_('home');$('tm').onclick=()=>top_('me');$('ts').onclick=()=>top_('save');
@@ -235,7 +237,7 @@ function parse(buf){
     o.push([y,m,d,n,p,t(r[cc]),t(r[cs])]);
   }
   if(!o.length)throw Error('적힌 내역이 하나도 없어요. 다른 파일인지 확인해 주세요.');
-  const K=w.Sheets['달력'],n=a=>+K?.[a]?.v;return{o,skip,goal:{f:n('K3')>0?n('K3'):CFG.goal.f,l:n('K4')>0?n('K4'):CFG.goal.l,plan:plan(w.Sheets['통계'])}};
+  const K=w.Sheets['달력'],n=a=>+K?.[a]?.v,lv=/생활비는 (.+?) \(/.exec(String(K?.B3?.v??''))?.[1].split('·').map(x=>x.trim()).filter(Boolean);return{o,skip,goal:{f:n('K3')>0?n('K3'):CFG.goal.f,l:n('K4')>0?n('K4'):CFG.goal.l,live:lv?.length?lv:undefined,plan:plan(w.Sheets['통계'])}};
 }
 // 저축 계획서: '저축'과 '월 목표' 제목 줄을 찾아 '내가 관리' 줄을 기준으로 나눠요
 function plan(S){
@@ -273,7 +275,7 @@ async function take(fs){
 }
 const store=(k,v)=>{try{v===undefined?localStorage.removeItem('lg-'+k):localStorage.setItem('lg-'+k,v)}catch{}},load=k=>{try{return JSON.parse(localStorage.getItem('lg-'+k))}catch{return null}};
 function setup_(role,cfg,share){
-  CFG=cfg;OWN=role==='me';LIVE=cfg.live;SAVE=cfg.save;EX=cfg.ex;IN=cfg.in;GOODS=cfg.goods.map(([n,x])=>[n,new RegExp(x)]);$('lv').textContent=` 생활비는 ${LIVE.join(', ')}만 세요.`;
+  CFG=cfg;OWN=role==='me';LIVE=cfg.live;SAVE=cfg.save;EX=cfg.ex;IN=cfg.in;GOODS=cfg.goods.map(([n,x])=>[n,new RegExp(x)]);
   $('tm').hidden=$('share').hidden=$('up').querySelector('label').hidden=!OWN;$('file').disabled=!OWN;$('lk').value=share||'';if(!OWN&&TOP==='me')TOP='home';
 }
 function put(k,x){const d=DATA[k];d.done=1;if(x.empty){d.R=[];d.at=0;d.msg='가계부 엑셀을 올리면 여기에 나타나요.'}else Object.assign(d,{R:conv(x.rows),goal:x.meta.goal,at:x.meta.at,msg:at(x.meta),bad:0})}
