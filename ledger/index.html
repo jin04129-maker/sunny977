@@ -73,7 +73,7 @@ label.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;
 .cal button{border-width:0 1px 1px 0;border-radius:0;min-height:92px;padding:6px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;gap:1px;font-size:13px;line-height:1.35}
 .cal button.zero{background:var(--livebg)}.cal button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--navy)}
 .cal .off{background:var(--soft);opacity:.55}.cal strong{font-size:15px}.cal .sun strong{color:var(--red)}
-.cal .f{color:var(--food)}.cal .l{color:var(--live)}.cal .i{color:var(--in)}.cal .t{color:var(--sub)}
+.cal .f{color:var(--food)}.cal .e{font-weight:700}.cal .l{color:var(--live)}.cal .i{color:var(--in)}.cal .t{color:var(--sub)}
 #day{margin-top:14px;padding:14px 16px;background:var(--soft);border-radius:8px}#day h3{margin:0 0 6px;font-size:17px}
 .row{display:flex;gap:12px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}.row span small{display:block;color:var(--sub);font-size:13px}.row b{white-space:nowrap;flex:none}
 .key{font-size:14px;color:var(--sub);margin:0 0 10px}
@@ -126,7 +126,7 @@ let LIVE=[],SAVE=[],GOODS=[],EX=[],IN=[];
 let R=[],goal={f:0,l:0,plan:null},Y,M,base=1,sel=null,lim=40,busy=false;
 const key=(y,m,d)=>y*10000+m*100+d,kd=d=>key(d.getFullYear(),d.getMonth()+1,d.getDate());
 const out=r=>r.c&&r.c!=='X'&&r.c!=='수익'&&!SAVE.includes(r.c),sum=(a,f)=>a.reduce((s,r)=>s+(f(r)?r.p:0),0);
-const isF=r=>r.c===CFG.food,isL=r=>(LIVE.includes(r.s)||LIVE.includes(r.c))&&out(r);
+const isD=r=>isF(r)&&/쿠팡이츠|쿠팡 이츠|배달|배민|요기요/.test(r.n),isO=r=>isF(r)&&r.s==='외식'&&!isD(r),isF=r=>r.c===CFG.food,isL=r=>(LIVE.includes(r.s)||LIVE.includes(r.c))&&out(r);
 const range=(y,m)=>[new Date(y,m-1,base),new Date(y,m,base-1)];
 const pick=(y,m)=>{const[a,b]=range(y,m).map(kd);return R.filter(r=>r.k>=a&&r.k<=b)};
 const say=(t,bad)=>{$('st').textContent=t;$('st').className=bad?'bad':''};
@@ -147,7 +147,7 @@ function draw(){
     const lab=d.getDate()===1||(+d===+a&&base>1)?`${d.getMonth()+1}/${d.getDate()}`:d.getDate();
     if(!on){h+=`<div class="off"></div>`;continue}
     const z=!T&&near(d);
-    h+=`<button data-k="${k}" class="${z?'zero':''} ${d.getDay()?'':'sun'}" aria-pressed="${sel===k}"><strong>${lab}</strong>${F?am('f','식비 ',F):''}${L?am('l','생활 ',L):''}${I?am('i','+',I):''}</button>`;
+    h+=`<button data-k="${k}" class="${z?'zero':''} ${d.getDay()?'':'sun'}" aria-pressed="${sel===k}"><strong>${lab}</strong>${F?am('f','식비 ',F):''}${x.some(isD)?'<span class="f e">배달</span>':''}${x.some(isO)?'<span class="f e">외식</span>':''}${L?am('l','생활 ',L):''}${I?am('i','+',I):''}</button>`;
   }
   $('cal').innerHTML=h;
   const D=sel&&by[sel];$('day').hidden=!sel;
@@ -194,7 +194,7 @@ function tips(A,a,b){
   const O=A.filter(out),now=new Date(),td=new Date(now.getFullYear(),now.getMonth(),now.getDate()),B=[],row=(n,v,m)=>`<div class="row"><span>${n}${m?`<small>${m}</small>`:''}</span><b>${v}</b></div>`,box=(t,k,h)=>{if(h)B.push(`<div><h3>${t}</h3><p class="key">${k}</p>${h}</div>`)};
   if(td>=a&&td<=b){const n=Math.round((b-td)/864e5)+1,p=(v,t)=>v>=t?'목표를 넘었어요':won(Math.floor((t-v)/n/10)*10);
     box('하루에 쓸 수 있는 돈',`오늘부터 ${b.getMonth()+1}/${b.getDate()}까지 ${n}일 남았어요`,row('식비',p(sum(A,isF),goal.f))+row('생활비',`<em>${p(sum(A,isL),goal.l)}</em>`))}
-  const fd=A.filter(isF),ft=sum(fd,isF),dv=fd.filter(r=>/쿠팡이츠|쿠팡 이츠|배달|배민|요기요/.test(r.n));
+  const fd=A.filter(isF),ft=sum(fd,isF),dv=fd.filter(isD);
   if(ft){const g={};fd.forEach(r=>g[r.s||'기타']=(g[r.s||'기타']||0)+r.p);box('식비는 어디에 썼나',`배달 ${dv.length}번, ${won(sum(dv,isF))}`,Object.entries(g).sort((x,y)=>y[1]-x[1]).slice(0,4).map(([n,v])=>row(esc(n),won(v),Math.round(v/ft*100)+'%')).join(''))}
   const pl={};O.forEach(r=>{const n=(r.n.includes('_')?r.n.split('_')[0]:r.n.split(' ')[0]).replace(/^\[|\]$/g,'').trim(),q=pl[n]??={d:new Set,t:0};q.d.add(r.k);q.t+=r.p});
   box('자주 쓴 곳','돈을 쓴 날이 많은 순서예요',Object.entries(pl).filter(x=>x[1].d.size>1).sort((x,y)=>y[1].d.size-x[1].d.size||y[1].t-x[1].t).slice(0,5).map(([n,q])=>row(esc(n),won(q.t),q.d.size+'일')).join(''));
