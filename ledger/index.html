@@ -50,7 +50,7 @@ h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.1}h1 small{display:bloc
 label.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
 #file:focus-visible+label{outline:3px solid var(--live);outline-offset:2px}
 </style>
-<div id="up"><div class="w"><div id="st" role="status">저장된 가계부를 불러오고 있어요</div><div><input type="file" id="file" accept=".xlsx,.xlsb,.xls,.xlsm" multiple disabled><label class="btn" for="file" hidden>엑셀 올리기</label></div></div></div>
+<div id="up"><div class="w"><div id="st" role="status">저장된 가계부를 불러오고 있어요</div><div><input type="file" id="file" accept=".xlsx,.xlsb,.xls,.xlsm" multiple disabled><label class="btn" for="file" hidden title="엑셀 올리기">올리기</label></div></div></div>
 
 <style>
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);margin-top:18px}.tabs button{display:flex;align-items:center;min-height:44px;padding:0 20px;border:0;border-radius:8px 8px 0 0;color:var(--ink);font-weight:700}.tabs button[aria-current=page]{background:var(--navy);color:#fff}@media(max-width:480px){.tabs{gap:2px}.tabs button{padding:0 12px;white-space:nowrap}}
@@ -253,7 +253,7 @@ async function call(body){
   if(!t.ok)throw Object.assign(Error({link:'이 링크로는 열 수 없어요. 받은 링크를 처음부터 끝까지 그대로 열어주세요.',readonly:'이 링크로는 볼 수만 있어요.'}[t.error]||'구글 시트에서 문제가 생겼어요. 잠시 뒤 다시 해주세요.'),{code:t.error});return t;
 }
 const save=(rows,goal,file,kind)=>call({save:{rows,goal,file,kind},at:{home:DATA.home.at,me:DATA.me.at}});
-const at=(m)=>{const t=new Date(m.at);return`${m.file} · ${m.count.toLocaleString()}건 · ${t.getMonth()+1}월 ${t.getDate()}일 ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}에 올림`};
+const at=m=>{const t=new Date(m.at);return`최신화 ${t.getFullYear()}년 ${t.getMonth()+1}월 ${t.getDate()}일 ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}`};
 // 파일 이름을 보고 홈과 개인 중 맞는 곳에 넣어요
 async function take(fs){
   if(!fs?.length||busy||!OWN)return;busy=true;const ok=[];
