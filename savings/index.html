@@ -11,6 +11,8 @@
 <meta name="theme-color" content="#FAF8F4" />
 <link rel="apple-touch-icon" href="icon-180.png" />
 <link rel="icon" type="image/png" href="icon-180.png" />
+<link rel="preconnect" href="https://script.google.com" crossorigin />
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
 <title>325 저축 도장판</title>
 <style>
   :root {
@@ -1242,6 +1244,32 @@
     m.classList.add('bounce');
   }
 
+  // ===== local cache (instant load) =====
+  const CACHE_KEY = 'cs325_cache_v1';
+  function saveCache() {
+    if (!CONFIG) return;
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({
+        config: CONFIG,
+        state: STATE,
+        rev: REV,
+        updatedAt: UPDATED_AT,
+        ts: Date.now()
+      }));
+    } catch (e) {}
+  }
+  function loadCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      return (obj && obj.config && obj.state) ? obj : null;
+    } catch (e) { return null; }
+  }
+  function clearCache() {
+    try { localStorage.removeItem(CACHE_KEY); } catch (e) {}
+  }
+
   // ===== state helpers =====
   const st = (k) => (Object.prototype.hasOwnProperty.call(STATE, k) ? STATE[k] : '');
   const stNum = (k) => {
@@ -1344,6 +1372,7 @@
         }
         if (typeof resp.rev === 'number') REV = resp.rev;
         if (resp.updatedAt) UPDATED_AT = resp.updatedAt;
+        saveCache();
         markOk();
         if (!isEditing()) renderAll();
         if (Object.keys(pending).length > 0) scheduleFlush(0);
@@ -1380,7 +1409,9 @@
         if (typeof resp.rev === 'number' && resp.rev !== REV) {
           REV = resp.rev;
           if (resp.state && typeof resp.state === 'object') STATE = resp.state;
+          if (resp.config && typeof resp.config === 'object') CONFIG = resp.config;
           if (resp.updatedAt) UPDATED_AT = resp.updatedAt;
+          saveCache();
           if (isEditing()) deferredRender = true; else renderAll();
         } else if (resp.updatedAt) {
           UPDATED_AT = resp.updatedAt;
@@ -1497,6 +1528,7 @@
     pinBuffer = '';
     localStorage.removeItem(PIN_KEY_LOCAL);
     sessionStorage.removeItem(PIN_KEY_SESSION);
+    clearCache();
     clearInterval(pollTimer);
     $('app').hidden = true;
     $('lock').hidden = false;
@@ -1512,6 +1544,7 @@
     pending = {};
     localStorage.removeItem(PIN_KEY_LOCAL);
     sessionStorage.removeItem(PIN_KEY_SESSION);
+    clearCache();
     clearInterval(pollTimer);
     clearInterval(statusTimer);
     $('app').hidden = true;
@@ -1530,6 +1563,7 @@
     STATE = resp.state || {};
     REV = typeof resp.rev === 'number' ? resp.rev : 0;
     UPDATED_AT = resp.updatedAt || '';
+    saveCache();
     lockBusy = false;
     pinBuffer = '';
     $('lock').hidden = true;
@@ -2105,13 +2139,27 @@
   };
   $('spinBtn').onclick = spinWheel;
 
-  // ===== auto-login with remembered pin =====
+  // ===== auto-login with hash or remembered pin + instant cache =====
   (async function boot() {
     renderPinDots();
+    const hashPin = (location.hash || '').replace('#', '').trim();
+    if (/^[0-9]{4}$/.test(hashPin)) {
+      localStorage.setItem(PIN_KEY_LOCAL, hashPin);
+      sessionStorage.setItem(PIN_KEY_SESSION, hashPin);
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
     const remembered = localStorage.getItem(PIN_KEY_LOCAL) || sessionStorage.getItem(PIN_KEY_SESSION);
     if (remembered && /^[0-9]{4}$/.test(remembered)) {
+      const cached = loadCache();
+      if (cached) {
+        PIN = remembered;
+        enterApp(cached);
+        setSync('syncing', '최신 상태 확인 중…');
+        pollOnce(true);
+        return;
+      }
       lockBusy = true;
-      $('lockSub').textContent = '확인하는 중…';
+      $('lockSub').textContent = '불러오는 중…';
       try {
         const resp = await apiGet(remembered);
         if (resp && resp.ok) {
@@ -2124,6 +2172,7 @@
       lockBusy = false;
       localStorage.removeItem(PIN_KEY_LOCAL);
       sessionStorage.removeItem(PIN_KEY_SESSION);
+      clearCache();
       $('lockSub').textContent = LOCK_SUB;
     }
   })();
