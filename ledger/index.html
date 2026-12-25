@@ -6,13 +6,13 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://script.google.com">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11151d);--ink:light-dark(#1e2430,#e9edf5);--sub:light-dark(#626b7b,#9aa5b8);--line:light-dark(#dfe4ec,#2b3342);--navy:light-dark(#4e6d9b,#3d5a87);--soft:light-dark(#eef3f9,#1a2230);--food:light-dark(#c23f34,#fa8f85);--coral:light-dark(#f76f63,#e0695e);--foodbg:light-dark(#fdeee5,#33221b);--live:light-dark(#2d5fa8,#8fb8f2);--livebg:light-dark(#ddebf6,#1b2c45);--in:light-dark(#267046,#80cf9f);--red:light-dark(#b93a3a,#f08c8c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-.w{max-width:1160px;margin:auto;padding-inline:16px}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
 h2{font-size:21px;margin:0 0 12px}button,input,select{font:inherit;color:inherit}
 button{min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 14px}
 :focus-visible{outline:3px solid var(--live);outline-offset:2px}
@@ -24,7 +24,9 @@ section{padding-block:26px}.n{font-variant-numeric:tabular-nums}[hidden]{display
 <style>
 .top{background:var(--bg)}.top .w{display:flex;gap:6px;align-items:flex-end;padding-top:10px;min-height:56px}
 .top .tb{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:92px;padding:0 18px;border-radius:10px 10px 0 0;background:var(--soft);color:var(--ink);border:0;font-weight:700;font-size:17px}
-.top .tb[aria-current=page]{background:var(--navy);color:#fff}.top #share{margin:0 0 6px auto;font-weight:700;white-space:nowrap}@media(max-width:480px){.top .tb{min-width:0;padding:0 17px}.top #share{padding:0 11px;font-size:15px}}
+.top .tb[aria-current=page]{background:var(--navy);color:#fff}.top #share{margin:0 0 6px auto;font-weight:700;white-space:nowrap}@media(max-width:480px){.top .tb{min-width:0;padding:0 17px}}
+/* 폰에서는 홈·개인·저축을 엄지가 닿는 맨 아래에 고정해요 */
+@media(max-width:760px){.top{position:fixed;inset:auto 0 0;z-index:20;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.top .w{padding-block:6px;min-height:0;align-items:stretch}.top .tb{flex:1;min-height:50px;border-radius:10px}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#up #share{font-weight:700;margin-right:8px;font-size:15px}}
 #sh{background:var(--livebg)}#sh .w{padding-block:16px;display:grid;gap:10px}#sh p,#sh ol{margin:0;font-size:15px}#sh ol{padding-left:20px}
 #sh .ln{display:flex;gap:8px;flex-wrap:wrap}#sh input{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}#sh .ln button{background:var(--navy);color:#fff;border:0;font-weight:700}
 </style>
@@ -214,7 +216,8 @@ function live(){LIVE=goal.live??CFG?.live??[];$('lv').textContent=LIVE.length?` 
 function top_(k){TOP=k;KIND=k==='save'?(OWN?'me':'home'):k;const d=DATA[KIND];R=d.R;goal=d.goal??goal;live();sel=null;lim=40;tab();say(d.msg,d.bad);cats();if(R.length&&!Y)last();draw();near();if(!R.length&&d.done)$('ttl').textContent='아직 비어 있어요'}
 const last=()=>{const l=R.reduce((m,r)=>Math.max(m,r.k),0);Y=Math.floor(l/10000);M=Math.floor(l/100)%100};
 const near=()=>document.querySelectorAll('.scroll').forEach(e=>{const n=e.querySelector('td.now');if(n&&e.clientWidth)e.scrollLeft=n.offsetLeft+n.offsetWidth-e.clientWidth+8});
-for(const i of[1,2,3])$('t'+i).onclick=()=>{SUB=i;tab();near()};$('th').onclick=()=>top_('home');$('tm').onclick=()=>top_('me');$('ts').onclick=()=>top_('save');
+for(const i of[1,2,3])$('t'+i).onclick=()=>{SUB=i;tab();near()};for(const[i,k]of[['th','home'],['tm','me'],['ts','save']])$(i).onclick=()=>{top_(k);scrollTo(0,0)};
+{const q=matchMedia('(max-width:760px)'),f=()=>q.matches?$('file').before($('share')):document.querySelector('.top .w').append($('share'));f();q.addEventListener('change',f)}
 function find(){
   const t=$('q').value.trim().toLowerCase(),c=$('qc').value,A=($('qr').value==='a'?R:pick(Y,M)).filter(r=>(!c||r.c===c)&&(!t||(r.n+' '+r.s).toLowerCase().includes(t))).sort((x,y)=>y.k-x.k);
   $('qs').textContent=`${A.length.toLocaleString()}건, 지출 ${won(sum(A,out))}`;$('list').innerHTML=A.slice(0,lim).map(line).join('');$('more').hidden=A.length<=lim;
@@ -290,7 +293,7 @@ $('q').oninput=$('qc').onchange=$('qr').onchange=()=>{lim=40;find()};$('more').o
 $('file').onchange=e=>take([...e.target.files]);
 addEventListener('dragover',e=>{e.preventDefault();$('up').classList.add('over')});addEventListener('dragleave',()=>$('up').classList.remove('over'));
 addEventListener('drop',e=>{e.preventDefault();$('up').classList.remove('over');take([...e.dataTransfer.files])});
-$('share').onclick=()=>{const o=$('sh').hidden;$('sh').hidden=!o;$('share').setAttribute('aria-expanded',o)};
+$('share').onclick=()=>{const o=$('sh').hidden;$('sh').hidden=!o;$('share').setAttribute('aria-expanded',o);if(o)$('sh').scrollIntoView({block:'nearest'})};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('lk').value);$('cs').textContent='복사했어요. 카톡에 붙여넣으면 돼요.'}catch{$('lk').select();$('cs').textContent='자동 복사가 안 돼서 링크를 선택해 뒀어요. 길게 눌러 복사해 주세요.'}};
 let last_=0;
 async function sync(){
