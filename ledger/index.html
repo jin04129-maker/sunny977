@@ -25,10 +25,12 @@ section{padding-block:26px}.n{font-variant-numeric:tabular-nums}[hidden]{display
 .top{background:var(--bg)}.top .w{display:flex;gap:6px;align-items:flex-end;padding-top:10px;min-height:56px}
 .top .tb{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:92px;padding:0 18px;border-radius:10px 10px 0 0;background:var(--soft);color:var(--ink);border:0;font-weight:700;font-size:17px}
 .top .tb[aria-current=page]{background:var(--navy);color:#fff}.top #share{margin:0 0 6px auto;font-weight:700;white-space:nowrap}@media(max-width:480px){.top .tb{min-width:0;padding:0 17px}}
-/* PC에서는 왼쪽에 고정돼서 스크롤해도 따라와요 */
-@media(min-width:761px){body{padding-left:124px}.top{position:fixed;inset:0 auto 0 0;width:124px;z-index:20;border-right:1px solid var(--line);overflow-y:auto}.top .w{flex-direction:column;align-items:stretch;gap:8px;padding:20px 12px;min-height:100%}.top .tb{border-radius:10px;min-height:50px;padding:0;min-width:0}.top #share{margin:auto 0 0;padding:0}}
+/* PC에서는 오른쪽에 떠서 스크롤해도 따라와요 */
+@media(min-width:761px){.top{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:20;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgb(20 30 50/.18)}.top .w{flex-direction:column;align-items:stretch;gap:6px;padding:8px;min-height:0}.top .tb{border-radius:12px;min-height:52px;min-width:76px;padding:0}}
+@media(min-width:761px) and (max-width:1400px){.w{padding-right:136px}}
 /* 폰에서는 홈·개인·저축을 엄지가 닿는 맨 아래에 고정해요 */
-@media(max-width:760px){.top{position:fixed;inset:auto 0 0;z-index:20;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.top .w{padding-block:6px;min-height:0;align-items:stretch}.top .tb{flex:1;min-height:50px;border-radius:10px}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#up #share{font-weight:700;margin-right:8px;font-size:15px}}
+@media(max-width:760px){.top{position:fixed;inset:auto 0 0;z-index:20;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.top .w{padding-block:6px;min-height:0;align-items:stretch}.top .tb{flex:1;min-height:50px;border-radius:10px}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
+#up #share{font-weight:700;margin-right:8px;font-size:15px}
 #sh{background:var(--livebg)}#sh .w{padding-block:16px;display:grid;gap:10px}#sh p,#sh ol{margin:0;font-size:15px}#sh ol{padding-left:20px}
 #sh .ln{display:flex;gap:8px;flex-wrap:wrap}#sh input{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}#sh .ln button{background:var(--navy);color:#fff;border:0;font-weight:700}
 </style>
@@ -219,7 +221,7 @@ function top_(k){TOP=k;KIND=k==='save'?(OWN?'me':'home'):k;const d=DATA[KIND];R=
 const last=()=>{const l=R.reduce((m,r)=>Math.max(m,r.k),0);Y=Math.floor(l/10000);M=Math.floor(l/100)%100};
 const near=()=>document.querySelectorAll('.scroll').forEach(e=>{const n=e.querySelector('td.now');if(n&&e.clientWidth)e.scrollLeft=n.offsetLeft+n.offsetWidth-e.clientWidth+8});
 for(const i of[1,2,3])$('t'+i).onclick=()=>{SUB=i;tab();near()};for(const[i,k]of[['th','home'],['tm','me'],['ts','save']])$(i).onclick=()=>{top_(k);scrollTo(0,0)};
-{const q=matchMedia('(max-width:760px)'),f=()=>q.matches?$('file').before($('share')):document.querySelector('.top .w').append($('share'));f();q.addEventListener('change',f)}
+$('file').before($('share'));
 function find(){
   const t=$('q').value.trim().toLowerCase(),c=$('qc').value,A=($('qr').value==='a'?R:pick(Y,M)).filter(r=>(!c||r.c===c)&&(!t||(r.n+' '+r.s).toLowerCase().includes(t))).sort((x,y)=>y.k-x.k);
   $('qs').textContent=`${A.length.toLocaleString()}건, 지출 ${won(sum(A,out))}`;$('list').innerHTML=A.slice(0,lim).map(line).join('');$('more').hidden=A.length<=lim;
