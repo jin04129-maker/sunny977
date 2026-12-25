@@ -25,6 +25,8 @@ section{padding-block:26px}.n{font-variant-numeric:tabular-nums}[hidden]{display
 .top{background:var(--bg)}.top .w{display:flex;gap:6px;align-items:flex-end;padding-top:10px;min-height:56px}
 .top .tb{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:92px;padding:0 18px;border-radius:10px 10px 0 0;background:var(--soft);color:var(--ink);border:0;font-weight:700;font-size:17px}
 .top .tb[aria-current=page]{background:var(--navy);color:#fff}.top #share{margin:0 0 6px auto;font-weight:700;white-space:nowrap}@media(max-width:480px){.top .tb{min-width:0;padding:0 17px}}
+/* PC에서는 왼쪽에 고정돼서 스크롤해도 따라와요 */
+@media(min-width:761px){body{padding-left:124px}.top{position:fixed;inset:0 auto 0 0;width:124px;z-index:20;border-right:1px solid var(--line);overflow-y:auto}.top .w{flex-direction:column;align-items:stretch;gap:8px;padding:20px 12px;min-height:100%}.top .tb{border-radius:10px;min-height:50px;padding:0;min-width:0}.top #share{margin:auto 0 0;padding:0}}
 /* 폰에서는 홈·개인·저축을 엄지가 닿는 맨 아래에 고정해요 */
 @media(max-width:760px){.top{position:fixed;inset:auto 0 0;z-index:20;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.top .w{padding-block:6px;min-height:0;align-items:stretch}.top .tb{flex:1;min-height:50px;border-radius:10px}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#up #share{font-weight:700;margin-right:8px;font-size:15px}}
 #sh{background:var(--livebg)}#sh .w{padding-block:16px;display:grid;gap:10px}#sh p,#sh ol{margin:0;font-size:15px}#sh ol{padding-left:20px}
