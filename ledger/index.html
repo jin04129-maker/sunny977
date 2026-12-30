@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://script.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="가계부"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="ver" content="27"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="가계부"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="ver" content="28"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:dark)">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11151d);--ink:light-dark(#1e2430,#e9edf5);--sub:light-dark(#626b7b,#9aa5b8);--line:light-dark(#dfe4ec,#2b3342);--navy:light-dark(#4e6d9b,#3d5a87);--soft:light-dark(#eef3f9,#1a2230);--food:light-dark(#c23f34,#fa8f85);--coral:light-dark(#f76f63,#e0695e);--foodbg:light-dark(#fdeee5,#33221b);--live:light-dark(#2d5fa8,#8fb8f2);--livebg:light-dark(#ddebf6,#1b2c45);--in:light-dark(#267046,#80cf9f);--red:light-dark(#b93a3a,#f08c8c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -69,7 +69,7 @@ label.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;
 .goal b{display:block;font-size:clamp(25px,4.4vw,34px);line-height:1.2}.goal p{margin:0;color:var(--sub);font-size:15px}
 .bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;border-radius:6px}
 </style>
-<section class="w"><div class="gw"><div id="chips" class="n"></div><div class="goal n" id="goal"></div></div></section>
+<section class="w"><div class="gw"><div id="chips" class="n"></div><div id="pnb" class="n"></div><div class="goal n" id="goal"></div></div></section>
 
 
 <style>
@@ -499,6 +499,9 @@ body[data-v='4'][data-gr='0'] main::before{animation:up .7s cubic-bezier(.2,1.3,
 @media(prefers-reduced-motion:no-preference){.lq svg{animation:wv 6s linear infinite}.lq svg+svg{animation-duration:9s;animation-direction:reverse}.wc.ov .lq svg{animation-duration:3.2s}.wc.ov .lq svg+svg{animation-duration:4.6s}
 body[data-v='1'][data-mood='ok'] main::before{animation:up .7s cubic-bezier(.2,1.3,.4,1) both,b4 2.6s .7s ease-in-out infinite;transform-origin:50% 80%}body[data-v='1'][data-mood='warn'] main::before{animation:up .7s cubic-bezier(.2,1.3,.4,1) both,b5 3.4s .7s ease-in-out infinite;transform-origin:50% 80%}body[data-v='1'][data-mood='over'] main::before{animation:up .7s cubic-bezier(.2,1.3,.4,1) both,b6 4.4s .7s ease-in-out infinite;transform-origin:50% 90%}}
 @keyframes b5{0%,100%{transform:rotate(-2.5deg)}50%{transform:translateY(-3px) rotate(2.5deg)}}@keyframes b6{0%,60%,100%{transform:none}25%{transform:scale(.99,1.05)}42%{transform:translateY(5px) scale(1.05,.9)}}
+
+#pnb{position:absolute;right:0;bottom:calc(100% + 47px);z-index:4}#pnb .cp1{height:30px;min-height:30px;background:light-dark(rgb(255 255 255/.84),rgb(38 52 58/.84))}
+.nd1{position:absolute;top:-3px;right:1px;width:11px;height:11px;border-radius:50%;background:#ff5a52;box-shadow:0 0 0 2px light-dark(#fff,#1b2529)}@media(prefers-reduced-motion:no-preference){.nd1::after{content:"";position:absolute;inset:0;border-radius:50%;background:#ff5a52;animation:nd 2.2s ease-out infinite}}@keyframes nd{0%{transform:none;opacity:.6}70%,100%{transform:scale(2.3);opacity:0}}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><h2 id="dt"></h2><p id="ds"></p></div><button id="dx" aria-label="닫기">닫기</button></div><div id="dl" class="n"></div></dialog>
 <script>
@@ -549,7 +552,7 @@ function duo(A,a,b){
     h+=chip('ns','무지출',c?`${c}일째`:t0==='s'?'0일':old?`확인 ${old}`:'오늘?',old&&!c&&t0!=='s'?'ask':'');
     OPS.ns={t:c?`무지출 ${c}일째`:t0==='s'?'오늘은 썼어요':'무지출 확인하기',s:`이번 달 ${mz}일, ${H?'집 지출만 봐요':'집 지출은 빼고 개인 지출만 봐요'}`,h:days.length?`<p class="dc">${H?'집에 쓴 돈이 없는 날만 눌러주세요':'개인으로 쓴 돈이 없는 날만 눌러주세요'}</p><div class="dys">${days.map(([e,k,z])=>`<button type="button" data-ns="${k}" aria-pressed="${z==='z'}"${z==='s'?' disabled':''} aria-label="${e.getMonth()+1}월 ${e.getDate()}일 무지출"><i>${'일월화수목금토'[e.getDay()]}</i>${e.getDate()}</button>`).join('')}</div>`:'<p class="dc">적힌 내역을 보고 자동으로 세고 있어요</p>'};
   }
-  $('chips').innerHTML=(OPS.pn?`<div>${chip('pn','확인 전',`${PEND.length}건`,PEND.some(x=>x.c===NONE)?'ov':'')}</div>`:'')+`<div>${h}</div>`;if(opn&&$('dlg').open)show();
+  $('pnb').innerHTML=OPS.pn?chip('pn','확인 전',`${PEND.length}건`).replace('</button>','<i class="nd1"></i></button>'):'';$('chips').innerHTML=`<div>${h}</div>`;if(opn&&$('dlg').open)show();
 }
 // 확인 전 지출: 폰에서 바로 적은 것
 const NONE='분류 전',sk=()=>KIND==='home'?'nh':'ns',stamps=()=>MARK[sk()]??MARK.ns??[];
@@ -747,7 +750,7 @@ tab();say(DATA.home.msg);$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1
 $('cal').onclick=e=>{const b=e.target.closest('button');if(b){sel=sel===+b.dataset.k?null:+b.dataset.k;draw();$('cal').querySelector(`[data-k="${b.dataset.k}"]`)?.focus()}};
 $('how').onclick=()=>{menu(false);how()};
 $('dm').onclick=async()=>{const u=location.origin+location.pathname+'#demo',b=$('dm');try{await navigator.clipboard.writeText(u);b.textContent='복사했어요';setTimeout(()=>b.textContent='체험판 링크 복사',2000)}catch{prompt('아래 링크를 복사해 주세요',u)}};
-$('chips').onclick=e=>{const b=e.target.closest('[data-op]');if(b){opn=b.dataset.op;psm=null;$('dl').innerHTML='';show();$('dl').scrollTop=0}};$('dlg').addEventListener('close',()=>{opn=null;psm=null});
+$('chips').onclick=$('pnb').onclick=e=>{const b=e.target.closest('[data-op]');if(b){opn=b.dataset.op;psm=null;$('dl').innerHTML='';show();$('dl').scrollTop=0}};$('dlg').addEventListener('close',()=>{opn=null;psm=null});
 $('dl').onchange=e=>{const i=e.target.dataset.pc;if(!i)return;const[c,s]=e.target.value.split('|');pcall({pend:{id:i,c,s,h:c===CFG.food||LIVE.includes(s)||LIVE.includes(c)||(DATA.home.B??[]).some(r=>r.c===c&&r.s===s&&r.y===new Date().getFullYear())}})};
 let da=null;$('dl').addEventListener('click',e=>{const b=e.target.closest('[data-pd]');if(!b)return;if(da!==b.dataset.pd){da=b.dataset.pd;b.textContent='한 번 더';b.classList.add('yes');setTimeout(()=>{if(da===b.dataset.pd){da=null;b.textContent='지우기';b.classList.remove('yes')}},3000);return}da=null;pcall({pend:{id:b.dataset.pd,del:true}})});
 $('dl').addEventListener('click',e=>{const b=e.target.closest('[data-dg],[data-ns]');if(!b)return;if(b.dataset.dg)mark({dg:Math.min(60,Math.max(0,(MARK.dg??4)+ +b.dataset.dg))});else{const k=+b.dataset.ns;mark({day:k,on:!stamps().includes(k),home:KIND==='home'})}});
