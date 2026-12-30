@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://script.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="가계부"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="ver" content="25"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="가계부"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="ver" content="26"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:dark)">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11151d);--ink:light-dark(#1e2430,#e9edf5);--sub:light-dark(#626b7b,#9aa5b8);--line:light-dark(#dfe4ec,#2b3342);--navy:light-dark(#4e6d9b,#3d5a87);--soft:light-dark(#eef3f9,#1a2230);--food:light-dark(#c23f34,#fa8f85);--coral:light-dark(#f76f63,#e0695e);--foodbg:light-dark(#fdeee5,#33221b);--live:light-dark(#2d5fa8,#8fb8f2);--livebg:light-dark(#ddebf6,#1b2c45);--in:light-dark(#267046,#80cf9f);--red:light-dark(#b93a3a,#f08c8c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -490,7 +490,9 @@ body::before{opacity:1!important;background:radial-gradient(130px 110px at calc(
 @media(prefers-reduced-motion:no-preference){#v4 .lq svg{animation:wv 6s linear infinite}#v4 .lq svg+svg{animation-duration:9s;animation-direction:reverse}}@keyframes wv{to{transform:translateX(-50%)}}
 #v4 .goal .tg{display:flex;justify-content:space-between;gap:6px;margin-top:12px}#v4 .goal .tg span:last-child{font-weight:600}#v4 .goal p{color:light-dark(#3c4654,#d5dbe4)}
 #v4 .it{display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 12px;align-items:center;padding:9px 0}#v4 .it>div{min-width:0}.pt{grid-row:1;justify-self:center;width:var(--w);height:calc(var(--w)*.667);background:center/100% no-repeat;filter:hue-rotate(calc((var(--h) - 182)*1deg)) saturate(1.15)}
-@media(prefers-reduced-motion:no-preference){.pt.g3,.pt.g4{animation:bob 2.6s ease-in-out infinite}.pt.g1,.pt.g2{animation:bob 5s ease-in-out infinite}}
+@media(prefers-reduced-motion:no-preference){.pt{animation:b2 3.4s ease-in-out infinite;transform-origin:50% 100%}.pt.g0{animation:b0 3.6s ease-in-out infinite}.pt.g3{animation-duration:2.2s}.pt.g4{animation:b4 1.9s ease-in-out infinite}.it:nth-child(2n) .pt{animation-delay:-.9s}.it:nth-child(3n) .pt{animation-delay:-1.7s}
+body[data-v='4'][data-gr='0'] main::before{animation:up .7s cubic-bezier(.2,1.3,.4,1) both,b0 3.8s .7s ease-in-out infinite;transform-origin:50% 80%}body[data-v='4']:is([data-gr='1'],[data-gr='2']) main::before{animation:up .7s cubic-bezier(.2,1.3,.4,1) both,b2 3.6s .7s ease-in-out infinite}body[data-v='4'][data-gr='3'] main::before{animation:up .7s cubic-bezier(.2,1.3,.4,1) both,b2 2.4s .7s ease-in-out infinite}body[data-v='4'][data-gr='4'] main::before{animation:up .7s cubic-bezier(.2,1.3,.4,1) both,b4 2.2s .7s ease-in-out infinite;transform-origin:50% 80%}}
+@keyframes b0{50%{transform:scale(1.05,.93)}}@keyframes b2{50%{transform:translateY(-4px)}}@keyframes b4{0%,100%{transform:scale(1.04,.96)}50%{transform:translateY(-7px) scale(.98,1.03)}}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><h2 id="dt"></h2><p id="ds"></p></div><button id="dx" aria-label="닫기">닫기</button></div><div id="dl" class="n"></div></dialog>
 <script>
@@ -622,7 +624,7 @@ function saving(A){
   const all=sum(A,S),gt=I.reduce((a,x)=>a+x.g,0),known=I.map(x=>x.n);let one=0,cntAll={};
   if(L)for(let q=ym(...L.s);q<=ym(...L.e);q++){const x=pick(Math.floor((q-1)/12),(q-1)%12+1);one+=sum(x,S);I.forEach(i=>cntAll[i.n]=(cntAll[i.n]||0)+sum(x,r=>S(r)&&r.s===i.n))}
   const n12=L?ym(...L.e)-ym(...L.s)+1:12,bar=(v,t)=>`<div class="bar"><i style="width:${Math.min(100,t?v/t*100:0)}%;background:var(--live)"></i></div>`;
-  const pc=(v,t)=>t?Math.floor(v/t*100):0,lv=p=>p>=100?4:p>=70?3:p>=40?2:p>0?1:0,wave='<svg viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5Q25-3 50 5T100 5T150 5T200 5T250 5T300 5T350 5T400 5V10H0z"/></svg>',lq=(v,t)=>`<i class="lq" style="--a:${t?Math.min(100,v/t*100):0}">${v>0&&v<t?wave+wave:''}</i>`;document.body.dataset.gr=lv(all>0?Math.max(1,on||!gt?pc(all,gt):1):0);
+  const pc=(v,t)=>t?Math.floor(v/t*100):0,lv=p=>p>=100?4:p>=70?3:p>=40?2:p>0?1:0,wave='<svg viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5Q25-3 50 5T100 5T150 5T200 5T250 5T300 5T350 5T400 5V10H0z"/></svg>',lq=(v,t)=>`<i class="lq" style="--a:${Math.max(7,Math.min(92,t?v/t*100:0))}">${wave+wave}</i>`;document.body.dataset.gr=lv(all>0?Math.max(1,on||!gt?pc(all,gt):1):0);
   $('sh1').textContent=`${M}월 저축`;
   $('sg').innerHTML=UN(`<div><p style="color:var(--in)">이번 달 넣은 돈</p><b>${won(all)}</b>${gt?lq(all,on?gt:0)+`<p class="tg"><span>월 목표 ${won(gt)}</span><span>${on?pc(all,gt):0}%</span></p><p class="nt">${on?(all<gt?`${won(gt-all)} 남음`:'다 채웠어요'):`${L.s[0]}.${L.s[1]}부터 시작`}</p>`:''}</div>`+(gt?`<div><p>${n12}개월 동안 모은 돈</p><b>${won(one)}</b>${lq(one,gt*n12)}<p class="tg"><span>목표 ${won(gt*n12)}</span><span>${pc(one,gt*n12)}%</span></p><p class="nt">${one<gt*n12?`${won(gt*n12-one)} 남음`:'다 채웠어요'}</p></div>`:''));
   const hue=x=>{const a=show.filter(i=>i.me),q=[...a,...show.filter(i=>!i.me)];return Math.round(162+46*(q.length>1?q.indexOf(x)/(q.length-1):.4))};
