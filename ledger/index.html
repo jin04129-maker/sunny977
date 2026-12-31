@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://script.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="가계부"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="ver" content="31"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="가계부"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="ver" content="32"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#ececef" media="(prefers-color-scheme:dark)">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11151d);--ink:light-dark(#1e2430,#e9edf5);--sub:light-dark(#626b7b,#9aa5b8);--line:light-dark(#dfe4ec,#2b3342);--navy:light-dark(#4e6d9b,#3d5a87);--soft:light-dark(#eef3f9,#1a2230);--food:light-dark(#c23f34,#fa8f85);--coral:light-dark(#f76f63,#e0695e);--foodbg:light-dark(#fdeee5,#33221b);--live:light-dark(#2d5fa8,#8fb8f2);--livebg:light-dark(#ddebf6,#1b2c45);--in:light-dark(#267046,#80cf9f);--red:light-dark(#b93a3a,#f08c8c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -515,6 +515,8 @@ body[data-v='4'][data-mood=rage][data-gr] main::before,body[data-v='4'][data-moo
 @media(max-width:374px){.dc1{width:40px;height:27px}#dsw b{font-size:13.5px}#dsw button{gap:6px;padding:8px 6px}}@media(min-width:761px){#dsw>div{max-width:520px}}
 body.dm::before{translate:0 94px;box-shadow:0 -94px 0 light-dark(#f8fafa,#111415)}
 
+/* 설치한 앱 창에서 바탕이 까맣게 비지 않게, 창 바닥과 페이지 바탕을 둘 다 직접 칠해요 */
+html{background-color:#ececef;min-height:100%}@media(prefers-color-scheme:dark){html{background-color:#0c0c0f}}body{background-color:var(--page)!important;min-height:100vh;min-height:100dvh}
 #up #ap{order:3;width:100%;min-height:44px;margin:8px 0 0;border:0;border-radius:22px;background:light-dark(rgb(20 120 135/.1),rgb(125 230 235/.14));font-size:14px;font-weight:600;color:var(--ink)}#up #dm{order:4}
 #up #dm{display:block;width:auto;min-height:32px;margin:6px -4px -6px auto!important;padding:0 4px;border:0;border-radius:8px;background:none;box-shadow:none;font-size:12px;line-height:16px;font-weight:400;color:var(--sub);text-decoration:underline;text-underline-offset:3px;text-decoration-color:light-dark(rgb(80 90 106/.35),rgb(200 208 220/.35))}#up #dm[hidden]{display:none}
 </style>
